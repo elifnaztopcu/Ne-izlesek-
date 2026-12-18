@@ -1,0 +1,17 @@
+# Local secrets and dependency folders
+.env
+.env.*
+!.env.example
+node_modules/
+site-dist/
+site-dist-upload.zip
+week2-task-*.png
+
+# Temporary runtime output
+*.log
+__pycache__/
+*.py[cod]
+
+# Operating system files
+.DS_Store
+Thumbs.db
