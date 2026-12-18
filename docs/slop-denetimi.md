@@ -1,6 +1,6 @@
 # V2 metin ve arayüz denetimi
 
-17 Aralık 2026'da uygulamanın, README'nin ve etkileşimlerin üzerinden geçildi. Tanılama araçları veya otomatik AI dedektörleri kullanılmadı; kararlar gerçek kullanıcı geri bildirimlerine ve elle akış incelemesine dayanıyor. Aşağıdaki v2 düzenlemeleri yerel dosyalara işlendi; Netlify'a yükleme bekliyor.
+17 ve 18 Aralık 2026'da uygulamanın, README'nin ve etkileşimlerin üzerinden geçildi. Kararlar kullanıcı geri bildirimlerine ve akış incelemesine dayanıyor. V2 düzenlemeleri yerel dosyalara işlendi.
 
 ## Düzeltilenler
 
@@ -29,4 +29,16 @@
 - README kaynak veri ve çeviri servisi kullanımını açıklıyor; uygulamanın 1.000 filmden oluşan sınırı belirtiliyor.
 - Yıl seçimi, eski filmlerle ilgili geri bildirime göre eklendi.
 - Tarif kutusu “AI” diye tanıtılmıyor: yerel ve kural tabanlı filtre eşleştiriyor; gerçek AI kullandığına dair yanlış bir iddia yok.
-- Dizi/belgesel kataloğu, serbest metinle ruh hâli araması ve kişisel izleme arşivi sonraki sürüm için kaydedildi; mevcut film kataloğu bu içerikleri desteklemiyor.
+- Dizi ve belgesel kataloğu sonraki sürüm için kaydedildi. Yazılı tarif kural tabanlı çalışır.
+
+## 18 Aralık düzenlemeleri
+
+| Önce | Sonra |
+| --- | --- |
+| Yazılı tarif mod seçeneklerinin içindeydi. | Ayrı bir kartta, doğrudan öneri getiren bir alan oldu. |
+| Aynı renkli mod kartları birbirine benziyordu. | Renkler ve seçili durumlar ayrıldı. Gerçek hikâye modu kaldırıldı. |
+| Konu yüklenirken ve geri bildirim gönderilirken durum belirsizdi. | Yükleniyor ve hata mesajları eklendi. |
+| İzlenen filmleri takip etmek mümkün değildi. | Arşiv, işaretleme ve izlenenleri dışlama seçeneği eklendi. |
+| Geri bildirim formu sayfanın altındaydı. | Sağ üstten açılan mesaj kutusuna taşındı. Film önerileri sağ sütunda kaldı. Dil seçimi ve ayrı arşiv sayfası eklendi. |
+
+Önceki ve sonraki ekranlar README'de yer alır. Görüntüler arşiv ve dil seçimi eklenmeden önceki düzenlemeyi gösterir.

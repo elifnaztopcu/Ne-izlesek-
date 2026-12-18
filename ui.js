@@ -1,7 +1,7 @@
 const uiText = {
   tr: {
     archiveButton: "Arşiv", messageButton: "Geri bildirim", excludeWatched: "İzlediklerimi önerme",
-    yourLibrary: "FİLM KÜTÜPHENEN", archiveTitle: "İzlediklerim", backToSuggestions: "Önerilere dön",
+    yourLibrary: "FİLM KÜTÜPHANEN", archiveTitle: "İzlediklerim", backToSuggestions: "Önerilere dön",
     watched: "İzledim", unwatch: "Kaldır", emptyArchive: "Henüz film işaretlemedin. Önerilerde ‘İzledim’ düğmesini kullanabilirsin.",
     minutes: "dk", imdb: "IMDb'de incele", loading: "Konu özeti hazırlanıyor…", plotError: "Konu özeti şu anda yüklenemedi.",
     results: "FİLM ÖNERİLERİ", choose: "MODUNU SEÇ", matches: "FİLM UYUYOR", refresh: "Yeni 3 film öner",
