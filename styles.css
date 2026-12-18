@@ -147,6 +147,9 @@ input[type="range"] { width: 100%; height: 5px; margin: 16px 0 7px; accent-color
 .archive-heading,.archive-row { display:flex;align-items:center;justify-content:space-between;gap:12px; }
 .archive-list { display:grid;gap:8px;margin-top:14px;color:var(--muted); }
 .archive-row { padding:12px;border-radius:12px;background:var(--purple-soft);color:var(--purple-ink); }
+.archive-poster { width:44px;height:64px;object-fit:cover;border-radius:6px; }
+.archive-details { display:grid;gap:4px;flex:1;min-width:0; }
+.archive-details small { color:var(--muted); }
 .archive-row button,.archive-heading button,.reset-filters { border:1px solid #d8d1ef;border-radius:9px;padding:8px 10px;cursor:pointer; }
 @media(max-width:520px) {
   .top-actions { gap:4px; }

@@ -152,10 +152,19 @@ function renderArchive() {
   if (!entries.length) { const p = document.createElement("p"); p.textContent = t("emptyArchive"); list.append(p); return; }
   entries.forEach(film => {
     const row = document.createElement("article"); row.className = "archive-row";
-    const title = document.createElement("span"); title.textContent = film.title + " · " + film.year;
+    const poster = document.createElement("img");
+    poster.className = "archive-poster";
+    poster.src = film.poster;
+    poster.alt = "";
+    poster.loading = "lazy";
+    poster.addEventListener("error", () => { poster.hidden = true; });
+    const details = document.createElement("div"); details.className = "archive-details";
+    const title = document.createElement("strong"); title.textContent = film.title;
+    const meta = document.createElement("small"); meta.textContent = film.year + " · " + film.genres.map(genreName).join(" / ");
+    details.append(title, meta);
     const remove = document.createElement("button"); remove.type = "button"; remove.className = "clear-button"; remove.textContent = t("unwatch");
     remove.addEventListener("click", () => { setWatched(filmKey(film), false); if (typeof redrawCurrentResults === "function") redrawCurrentResults(); });
-    row.append(title, remove); list.append(row);
+    row.append(poster, details, remove); list.append(row);
   });
 }
 function syncSavedPreferences() {
