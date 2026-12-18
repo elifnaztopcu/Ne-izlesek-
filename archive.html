@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>İzlediklerim — Ne İzlesek?</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>ne izlesek<span class="brand-dot">?</span></span></a>
+      <nav class="top-actions" aria-label="Quick actions">
+        <a class="top-action" href="index.html" data-i18n="backToSuggestions">Önerilere dön</a>
+        <button id="feedback-toggle" class="top-action message-action" type="button" aria-haspopup="dialog"><span aria-hidden="true">▱</span><span data-i18n="messageButton">Geri bildirim</span></button>
+        <div class="language-switch" role="group" aria-label="Language"><button type="button" data-language="tr" aria-pressed="true">TR</button><button type="button" data-language="en" aria-pressed="false">EN</button></div>
+      </nav>
+    </header>
+    <main>
+      <section class="archive-view" aria-labelledby="archive-title">
+        <p class="step-label" data-i18n="yourLibrary">FİLM KÜTÜPHENEN</p>
+        <h1 id="archive-title" data-i18n="archiveTitle">İzlediklerim</h1>
+        <p class="archive-help" id="archive-help">Önerilerde izledim dediğin filmler burada saklanır.</p>
+        <span id="archive-count" class="sr-only">0</span>
+        <div id="archive-list" class="archive-list"></div>
+      </section>
+      <dialog id="feedback-dialog" class="feedback-dialog" aria-labelledby="feedback-title">
+        <button id="feedback-close" class="panel-close" type="button" aria-label="Kapat / Close">×</button>
+        <section class="feedback-section">
+          <div><p class="step-label" id="feedback-label">BİZE SÖYLE</p><h2 id="feedback-title">Öneri tuttu mu?</h2><p class="feedback-copy" id="feedback-copy">Ne izlediğini ve uygulamada neyi değiştireceğimizi yaz. İsim ya da e-posta gerekmez.</p></div>
+          <form id="feedback-form" class="feedback-form">
+            <label class="sr-only" for="feedback-message">Anonim geri bildirimin</label>
+            <textarea id="feedback-message" name="message" placeholder="Öneri tuttu mu? Ne eksikti?" required maxlength="1000"></textarea>
+            <input type="hidden" name="access_key" value="33a4620d-b37f-493b-8c8c-694c23283b1c" />
+            <input type="hidden" name="subject" value="Ne İzlesek? anonim geri bildirim" />
+            <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" />
+            <button type="submit" class="feedback-button">Anonim gönder</button>
+            <p class="feedback-status" id="feedback-status" aria-live="polite">Anonim geri bildirimin e-postayla iletilir.</p>
+          </form>
+        </section>
+      </dialog>
+    </main>
+  </div>
+  <script src="movies-data.js"></script>
+  <script src="ui.js"></script>
+  <script src="archive-page.js"></script>
+  <script src="feedback.js"></script>
+</body>
+</html>

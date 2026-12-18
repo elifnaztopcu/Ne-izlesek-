@@ -4,8 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8f5ef" />
-    <meta name="description" content="Moduna, sürene ve seçtiğin film özelliklerine göre bu akşam ne izleyeceğini bul." />
+    <meta name="description" content="Ruh hâlini veya kısa film tarifini yaz, 1.000 filmlik havuzdan üç öneri al." />
     <title>Ne İzlesek? — Bu akşamın filmi</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content="Ne İzlesek?" />
+    <meta property="og:title" content="Ne İzlesek? — Bu akşamın filmi" />
+    <meta property="og:description" content="Ruh hâlini ya da kısa film tarifini yaz; üç öneri arasından seç." />
+    <meta property="og:url" content="https://neizlesekfilm.netlify.app/" />
+    <meta property="og:image" content="https://neizlesekfilm.netlify.app/share-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ne İzlesek? Bu akşam moduna uyan üç film önerisi al." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ne İzlesek? — Bu akşamın filmi" />
+    <meta name="twitter:description" content="Ruh hâlini ya da kısa film tarifini yaz; üç öneri arasından seç." />
+    <meta name="twitter:image" content="https://neizlesekfilm.netlify.app/share-preview.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,38 +33,49 @@
           <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
           <span>ne izlesek<span class="brand-dot">?</span></span>
         </a>
-        <div class="top-note"><span class="live-dot"></span> Bu akşam için seçildi</div>
+        <nav class="top-actions" aria-label="Quick actions">
+          <a id="archive-toggle" class="top-action" href="archive.html"><span aria-hidden="true">▤</span><span data-i18n="archiveButton">Arşiv</span><span id="archive-count" class="action-count">0</span></a>
+          <button id="feedback-toggle" class="top-action message-action" type="button" aria-haspopup="dialog"><span aria-hidden="true">▱</span><span data-i18n="messageButton">Geri bildirim</span></button>
+          <div class="language-switch" role="group" aria-label="Language"><button type="button" data-language="tr" aria-pressed="true">TR</button><button type="button" data-language="en" aria-pressed="false">EN</button></div>
+        </nav>
       </header>
 
       <main id="top">
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="eyebrow-spark">✳</span> Karar uzadıysa, filmi birlikte bulalım.</p>
+            <p class="eyebrow"><span class="eyebrow-spark">✳</span> Karar uzadıysa filmi birlikte bulalım.</p>
             <h1 id="hero-title">Ne izlesek<br /><span>bu akşam?</span></h1>
-            <p class="hero-text">Modunu seç, ne kadar vaktin olduğunu söyle. Sana uyan filmi bulalım.</p>
+            <p class="hero-text">İstersen ne aradığını yaz, istersen modunu seç. Sana uyan üç filmi bulalım.</p>
           </div>
           <div class="hero-art" aria-hidden="true">
             <div class="art-sun"></div>
             <div class="art-orbit orbit-one"></div>
             <div class="art-orbit orbit-two"></div>
-            <div class="art-ticket"><span>TONIGHT</span><strong>01</strong><i>✦</i></div>
+            <div class="art-ticket"><span>BU AKŞAM</span><strong>01</strong><i>✦</i></div>
             <div class="art-star star-one">✦</div><div class="art-star star-two">✳</div>
             <div class="art-caption">biraz<br />kendine<br />zaman ayır</div>
+          </div>
+        </section>
+
+        <section class="prompt-card" aria-labelledby="prompt-title">
+          <div class="prompt-copy">
+            <p class="step-label">KISA TARİFLE BUL</p>
+            <h2 id="prompt-title">Aklındaki filmi yaz</h2>
+            <p>Mod seçmeden, nasıl bir film aradığını anlat.</p>
+          </div>
+          <div class="prompt-search">
+            <label class="sr-only" for="film-prompt">Nasıl bir film arıyorsun?</label>
+            <textarea id="film-prompt" rows="2" placeholder="Örn. 2010 sonrası, komik ve 100 dakikadan kısa bir film"></textarea>
+            <button id="apply-prompt" type="button">Bu tarifle film bul <span aria-hidden="true">↗</span></button>
+            <p id="prompt-status" class="prompt-status" data-state="idle" aria-live="polite">Tarifini yaz, uygun filmleri bulalım. Metnin dış servise gönderilmez.</p>
           </div>
         </section>
 
         <section class="picker-layout" aria-label="Film tercihleri">
           <form id="preferences" class="preferences-card">
             <div class="section-heading">
-              <div><p class="step-label">01 / AKŞAMINI ANLAT</p><h2>Nasıl bir şey izleyelim?</h2></div>
+              <div><p class="step-label">VEYA MODUNU SEÇ</p><h2>Modunu ve tercihlerini seç</h2></div>
               <span class="heading-emoji" aria-hidden="true">☻</span>
-            </div>
-
-            <div class="prompt-search">
-              <label for="film-prompt">Aklındaki filmi tarif et <span>AKILLI ARAMA</span></label>
-              <textarea id="film-prompt" rows="2" placeholder="Örn. 2010 sonrası, komik ve 100 dakikadan kısa bir film"></textarea>
-              <button id="apply-prompt" type="button">Bu tarifle film bul <span aria-hidden="true">↗</span></button>
-              <p id="prompt-status" aria-live="polite">Tarifinden doğrudan öneri bulur; mod ve tür kutularını seçmez. Metnin dış servise gönderilmez.</p>
             </div>
 
             <fieldset class="control-group">
@@ -66,7 +92,6 @@
                 <label class="mood-option mood-lilac"><input type="checkbox" name="mood" value="dusun" /><span class="mood-face">⌁</span><span>Beynim çalışsın</span></label>
                 <label class="mood-option mood-yellow"><input type="checkbox" name="mood" value="ilham" /><span class="mood-face">✦</span><span>İlham versin</span></label>
                 <label class="mood-option mood-pink"><input type="checkbox" name="mood" value="romantik" /><span class="mood-face">♡</span><span>Romantik olsun</span></label>
-                <label class="mood-option mood-blue"><input type="checkbox" name="mood" value="gercek-hikaye" /><span class="mood-face">◷</span><span>Gerçek hikâye</span></label>
                 <label class="mood-option mood-peach"><input type="checkbox" name="mood" value="nostalji" /><span class="mood-face">✧</span><span>Nostaljik olsun</span></label>
                 <p id="mood-hint" class="mood-hint" aria-live="polite"></p>
               </div>
@@ -121,6 +146,8 @@
               </select>
             </fieldset>
 
+            <label class="watched-filter"><input id="exclude-watched" type="checkbox" /> <span data-i18n="excludeWatched">İzlediklerimi önerme</span></label>
+
             <fieldset class="control-group time-group">
               <legend class="time-legend"><span>Ne kadar vaktin var?</span><output id="runtime-output" for="runtime">120 dk</output></legend>
               <input id="runtime" name="runtime" type="range" min="80" max="180" step="5" value="120" />
@@ -128,10 +155,10 @@
             </fieldset>
 
             <button class="find-button" type="submit"><span class="button-spark">✦</span><span>Bize bir film bul</span><span class="button-arrow" aria-hidden="true">↗</span></button>
-            <p class="privacy-note"><span aria-hidden="true">♡</span> Tercihlerin cihazında kalır. Türkçe özet için sadece film konusu gönderilir.</p>
+            <p class="privacy-note"><span aria-hidden="true">♡</span> Tercihlerin cihazında kalır. Özet için yalnızca film konusu gönderilir.</p>
           </form>
 
-          <aside class="results-panel" aria-live="polite" aria-label="Film önerisi">
+          <aside id="results-panel" class="results-panel" aria-live="polite" aria-label="Film önerisi">
             <div class="result-topline"><span class="result-label">FİLM ÖNERİLERİ</span><span class="result-count" id="result-count">MODUNU SEÇ</span></div>
             <div id="result-content" class="result-content">
               <div class="empty-illustration" aria-hidden="true">
@@ -146,6 +173,8 @@
           </aside>
         </section>
 
+        <dialog id="feedback-dialog" class="feedback-dialog" aria-labelledby="feedback-title">
+          <button id="feedback-close" class="panel-close" type="button" aria-label="Kapat / Close">×</button>
         <section class="feedback-section" aria-labelledby="feedback-title">
           <div><p class="step-label">BİZE SÖYLE</p><h2 id="feedback-title">Öneri tuttu mu?</h2><p class="feedback-copy">Ne izlediğini ve uygulamada neyi değiştireceğimizi yaz. İsim ya da e-posta gerekmez.</p></div>
           <form id="feedback-form" class="feedback-form">
@@ -155,14 +184,17 @@
             <input type="hidden" name="subject" value="Ne İzlesek? anonim geri bildirim" />
             <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" />
             <button type="submit" class="feedback-button">Anonim gönder <span aria-hidden="true">↗</span></button>
-            <p class="feedback-status" id="feedback-status" aria-live="polite">Anonim geri bildirimin e-postayla iletilir.</p>
+            <p class="feedback-status" id="feedback-status" data-state="idle" aria-live="polite">Anonim geri bildirimin e-postayla iletilir.</p>
           </form>
         </section>
+        </dialog>
       </main>
 
       <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>ne izlesek<span class="brand-dot">?</span></span></a><span>İyi seyirler, güzel akşamlar.</span><a href="README.md" class="footer-link">Uygulama hakkında</a></footer>
     </div>
     <script src="movies-data.js"></script>
+    <script src="ui.js"></script>
     <script src="app.js"></script>
+    <script src="feedback.js"></script>
   </body>
 </html>
