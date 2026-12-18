@@ -37,8 +37,6 @@ def moods_for(genres, year):
             moods.extend(additions)
     if "Romance" in names:
         moods.append("romantik")
-    if names & {"Biography", "History"}:
-        moods.append("gercek-hikaye")
     if year <= 1990:
         moods.append("nostalji")
     return list(dict.fromkeys(moods or ["merak"]))
