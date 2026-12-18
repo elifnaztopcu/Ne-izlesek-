@@ -1,0 +1,32 @@
+{
+  "local": {
+    "flow": "pass",
+    "mobile_width": "pass",
+    "page_errors": []
+  },
+  "movie-finder": {
+    "status": 200,
+    "title": "MovieFlix - Tu plataforma de películas",
+    "mobile_width": true,
+    "visible_text": "MOVIEFLIX\nInicio\nMi Lista\nHistorial\nComedia\nRecep İvedik 8 - Bölüm 1: Veresiye\n5.3\n2026\nVer más\nUn mal día\n6.1\n2026\nVer más\nSolo en casa\n7.5\n1990\nVer más\n2 Aile Arasında\n6.8\n2026\nVer más\nEn busca del saco mágico\n6.6\n2026\nVer más\nประเสริฐ\n2.0\n2026\nVer más\nProyecto Salvación\n8.6\n2026\nVer más\nLa escena del crimen\n7.8\n2026\nVer más\nLa pícara soltera\n6.6\n1964\nVer más\nHechizo: Bienvenidos a Hexe\n6.5\n2026\nVer más\nDrama\nSárkányok Kabul felett\n6.7\n2025\nVer más\nYo soy Rocky\n8.2\n2026\nVer más\nInterstellar\n8.5\n2014\nVer más\nประเสริฐ\n2.0\n2026\nVer más\nPaper Tiger. Negocios de familia\n7.1\n2026\nVer más\nOppenheimer\n8.0\n2023\nVer más\nCadena perpetua\n8.7\n1994\nVer más\nEl padrino\n8.7\n1972\nVer más\nEl único carterista",
+    "search": {
+      "url": "https://movie-finder-phi-two.vercel.app/",
+      "text": "MOVIEFLIX\nInicio\nMi Lista\nHistorial\nNavegación\nInicio\nPelículas\nSeries\nMi Lista\nInformación\nPreguntas frecuentes\nCentro de ayuda\nCuenta\nPrensa\nLegal\nTérminos de uso\nPrivacidad\nPreferencias de cookies\nInformación corporativa\nContacto\nContáctanos\nEmple"
+    },
+    "phone_width": true
+  },
+  "reelnook": {
+    "status": 200,
+    "title": "ReelNook",
+    "mobile_width": true,
+    "visible_text": "ReelNook\nRandom pick\nWatchlist\nSign in\nSign up\n68\n2026\nAvengers: Doomsday\n\nBeloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.\n\nView details\n🎲 Random pick\nSearch\nTrending today\nToday\nThis week\n72\nDune: Part Three\n\n2026\n\n74\nRamayana: Rise of a Legend\n\n2026\n\n21\nChor Nikal Ke Bhaga 2\n\n2026\n\n84\nSpider-Man: Brand New Day\n\n2026\n\n57\nAvengers: Doomsday World Premiere\n\n2026\n\n79\nRay Gunn\n\n2026\n\n82\nI Play Rocky\n\n2026\n\n79\nProxies\n\n2026\n\n71\nPaper Tiger\n\n2026\n\n73\nThe Only Living Pickpocket in New York\n\n2026\n\n80\nThe Odyssey\n\n2026\n\n76\nGive Me Some Sugah\n\n2026\n\n81\nRunner\n\n2026\n\n77\nClayface\n\n2026\n\n61\nBad Day",
+    "random_pick": "https://reelnook-dusky.vercel.app/movie/620249",
+    "phone_width": true
+  },
+  "published": {
+    "status": 200,
+    "title": "Ne İzlesek? — Bu akşamın filmi",
+    "mobile_width": true,
+    "visible_text": "ne izlesek?\nBu akşam için seçildi\n\n✳\nKarar uzadıysa, filmi birlikte bulalım.\n\nNe izlesek\nbu akşam?\n\nModunu seç, ne kadar vaktin olduğunu söyle. Sana uyan filmi bulalım.\n\nTONIGHT\n01\n✦\n✦\n✳\nbiraz\nkendine\nzaman ayır\n\n01 / AKŞAMINI ANLAT\n\nNasıl bir şey izleyelim?\n☻\nŞu anki modun · en fazla 3 seç\n☻\nGüldür beni\n☺\nİçimi ısıtsın\n◉\nMeraklandır\n✳\nHeyecan katsın\n♡\nDuygulandırsın\n☁\nYormasın\n☾\nÜrpertecek bir şey\n↯\nTers köşe yapsın\n⌁\nBeynim çalışsın\n✦\nİlham versin\n\nTür seç · isteğe bağlı\nKomedi\nRomantik\nGizem\nMacera\nBilim kurgu\nAnimasyon\nKorku\nGerilim\nAksiyon\nDram\nFantastik\nSuç\nBu akşam olmasın · isteğe bağlı\nYoğun gerilim\nKorku\nÜzücü ton\nŞiddet\nNe kadar vaktin var?\n120 dk\nKısa bir film\nUzun bir akşam\n✦\nBi"
+  }
+}

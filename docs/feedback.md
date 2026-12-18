@@ -8,6 +8,8 @@
 - Süre filtresi beğenildi.
 - Görsel tasarım ve temel akış için olumlu yorumlar geldi.
 
+Elif, gruptaki arkadaşlarının uygulamalarına yorum yaptığını bildirdi. Yorumların tam metinleri bu depoda bulunmuyor. 17 Aralık'ta paylaşılan ekran görüntülerinde Web3Forms bildirimleri e-posta kutusunda görünüyordu.
+
 ## Gelen yorumlar ve kararlar
 
 | Geri bildirim | Karar |
@@ -35,4 +37,12 @@ Yazılı tarif eşleştirmesi kural tabanlıdır; gerçek bir üretken AI servis
 
 ## Ekip dışı kullanım
 
-Anonim mesajlar üç ayrı ekip dışı kişinin uygulamayı kullandığını doğrulamak için yeterli değil. Gözlenen üç kullanımın tarihini, takıldıkları yeri ve alınan kararı ayrıca kaydetmek gerekiyor.
+Elif, uygulamayı ekip dışından üç arkadaşına gönderdiğini ve üçünün de çok beğendiğini bildirdi. Kullanım sırasında görülen duraksamalar ve kişilere göre ayrı yorumlar henüz kaydedilmedi. Bu nedenle her biri için bir sorun veya öneri uydurulmadı.
+
+| Kaynak | Gözlem | Karar |
+| --- | --- | --- |
+| Arkadaş 1 | Elif'in aktarımına göre beğendi. | Ek değişiklik yok, somut sorun bildirilmedi. |
+| Arkadaş 2 | Elif'in aktarımına göre beğendi. | Ek değişiklik yok, somut sorun bildirilmedi. |
+| Arkadaş 3 | Elif'in aktarımına göre beğendi. | Ek değişiklik yok, somut sorun bildirilmedi. |
+
+T6'nın gözlem kısmı için arkadaşlar kullanırken takıldıkları yer varsa sonradan eklenmeli.

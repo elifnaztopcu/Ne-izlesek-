@@ -1,6 +1,8 @@
+Ne İzlesek? film seçmekte kararsız kalanlar için ruh hâli ve yazılı tariften üç film önerir.
+
 # Ne İzlesek?
 
-Ne izleyeceğine karar veremeyenler için Ne İzlesek?, ruh hâli veya yazılı tür ve süre tercihlerine göre 1.000 filmlik havuzdan üç film önerir.
+Film havuzunda 1.000 başlık bulunur. İzlenenleri arşive ekleyebilir ve sonraki önerilerden çıkarabilirsin.
 
 ## Canlı önizleme
 
@@ -20,6 +22,8 @@ Bu görüntüler yazılı tarif alanı ve seçim ekranındaki düzenlemeleri gö
 `index.html` dosyasını tarayıcıda açabilir veya proje klasöründe `python -m http.server 8000` komutunu çalıştırıp `http://localhost:8000` adresinden deneyebilirsin. Uygulama üyelik istemez; seçimler tarayıcıda kalır. Posterler internet bağlantısı gerektirir.
 
 Kodun ana akışı ve dosyaların görevleri için [`docs/nasil-calisiyor.md`](docs/nasil-calisiyor.md) dosyasına bak.
+
+T1 okuma notları [`docs/okuma-notlari.md`](docs/okuma-notlari.md), üç metin örneği [`docs/slop-ornekleri.md`](docs/slop-ornekleri.md) içinde.
 
 Kullanıcı yorumları ve v2 kararları: [`docs/feedback.md`](docs/feedback.md). Benzer uygulama karşılaştırması: [`docs/karsilastirma.md`](docs/karsilastirma.md). Metin ve etkileşim denetimi: [`docs/slop-denetimi.md`](docs/slop-denetimi.md).
 

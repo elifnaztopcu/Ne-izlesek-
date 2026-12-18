@@ -13,7 +13,7 @@
 
 - `index.html`: Tercih formu, öneri alanı ve geri bildirim penceresi.
 - `styles.css`: renkli kartlar, düzen, telefon görünümü ve küçük ekran kuralları.
-- `app.js`: Tercihleri okuma, eşleştirme, puanlama, kartları çizme, konu çevirisi ve geri bildirim gönderimi.
+- `app.js`: Tercihleri okuma, eşleştirme, puanlama, kartları çizme ve konu çevirisi.
 - `ui.js`: Dil seçimi, arşiv, tarayıcı kaydı ve mesaj paneli.
 - `archive.html` ve `archive-page.js`: İzlenenler sayfası ve dil seçimi.
 - `feedback.js`: Geri bildirim penceresindeki formu Web3Forms'a gönderir.
