@@ -243,13 +243,16 @@ function redrawCurrentResults() {
   resultCount.textContent = matchCount + " " + t("matches");
   resultContent.innerHTML = `<div class="recommendation-list">${picks.map(({ film }, index) => `
     <article class="recommendation-card">
-      <div class="match-art" style="background:${palettes[index % palettes.length]}"><img class="poster-image" id="poster-${index}" src="${escapeHtml(film.poster)}" alt="${escapeHtml(film.title)} film kapağı" loading="lazy" /><span class="art-symbol" aria-hidden="true">${escapeHtml(film.title.slice(0, 2).toUpperCase())}</span><span class="art-year" aria-hidden="true">${film.year}</span></div>
+      <div class="match-art" style="background:${palettes[index % palettes.length]}"><img class="poster-image" id="poster-${index}" src="${escapeHtml(highResolutionPoster(film.poster))}" data-original="${escapeHtml(film.poster)}" alt="${escapeHtml(film.title)} film kapağı" loading="lazy" /><span class="art-symbol" aria-hidden="true">${escapeHtml(film.title.slice(0, 2).toUpperCase())}</span><span class="art-year" aria-hidden="true">${film.year}</span></div>
       <div class="film-details"><div class="film-tags">${film.genres.slice(0, 2).map(tag => `<span class="film-tag">${escapeHtml(genreName(tag))}</span>`).join("")}</div>
         <h2 class="film-title">${escapeHtml(film.title)}</h2><div class="film-meta">${film.minutes} ${t("minutes")} <span aria-hidden="true">·</span> ${film.genres.map(tag => escapeHtml(genreName(tag))).join(" / ")}</div><a class="imdb-link" href="https://www.imdb.com/find/?q=${encodeURIComponent(film.title)}" target="_blank" rel="noopener noreferrer">${t("imdb")} ↗</a>
         <p class="film-why" id="plot-${index}" data-state="loading" data-film-key="${escapeHtml(filmKey(film))}" aria-live="polite">${t("loading")}</p>
         <button class="watch-toggle" type="button" data-index="${index}" aria-pressed="${watchedFilms.has(filmKey(film))}">${t("watched")}</button></div>
     </article>`).join("")}</div>${matchCount <= 3 ? `<p class="repeat-note">${t("repeat")} ${matchCount} ${t("repeatEnd")}</p>` : ""}<button class="another-button refresh-list" type="button">${t("refresh")} <span aria-hidden="true">↻</span></button>`;
-  resultContent.querySelectorAll(".poster-image").forEach(image => { image.onerror = () => { image.hidden = true; }; });
+  resultContent.querySelectorAll(".poster-image").forEach(image => {
+    image.onerror = () => posterFallback(image, image.dataset.original);
+    if (!image.dataset.original) image.hidden = true;
+  });
   picks.forEach(({ film }, index) => translatePlot(film, index));
   document.querySelector(".refresh-list").addEventListener("click", () => renderRecommendation(activePromptCriteria));
   resultContent.querySelectorAll(".watch-toggle").forEach(button => button.addEventListener("click", () => {

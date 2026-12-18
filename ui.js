@@ -72,6 +72,22 @@ let language = storageRead("neizlesek.language.v1", "tr") === "en" ? "en" : "tr"
 const savedWatched = storageRead("neizlesek.watched.v1", []);
 const watchedFilms = new Set(Array.isArray(savedWatched) ? savedWatched.filter(item => typeof item === "string") : []);
 const filmKey = film => film.title + " (" + film.year + ")";
+function highResolutionPoster(url) {
+  if (!url) return "";
+  try {
+    const source = new URL(url);
+    if (!/(^|\.)((media-)?amazon\.com|ssl-images-amazon\.com|images-amazon\.com)$/.test(source.hostname)) return url;
+    if (!/\._V1_[^/]*\.(jpe?g|png)$/i.test(source.pathname)) return url;
+    source.pathname = source.pathname.replace(/\._V1_[^/]*\.(jpe?g|png)$/i, "._V1_QL85_UX600_.$1");
+    return source.href;
+  } catch { return url; }
+}
+function posterFallback(image, original) {
+  if (original && image.getAttribute("src") !== original && !image.dataset.triedOriginal) {
+    image.dataset.triedOriginal = "true";
+    image.src = original;
+  } else image.hidden = true;
+}
 const t = key => uiText[language][key] || key;
 const genreName = name => language === "en" ? (genreEnglish[name] || name) : name;
 let originalText = new Map();
@@ -149,22 +165,30 @@ function renderArchive() {
   if (!list) return;
   const entries = [...watchedFilms].map(key => window.movieCatalog.find(film => filmKey(film) === key)).filter(Boolean);
   list.replaceChildren();
-  if (!entries.length) { const p = document.createElement("p"); p.textContent = t("emptyArchive"); list.append(p); return; }
+  if (!entries.length) {
+    const empty = document.createElement("div"); empty.className = "archive-empty";
+    const p = document.createElement("p"); p.textContent = t("emptyArchive");
+    const link = document.createElement("a"); link.className = "top-action message-action"; link.href = "index.html"; link.textContent = t("backToSuggestions");
+    empty.append(p, link); list.append(empty); return;
+  }
   entries.forEach(film => {
     const row = document.createElement("article"); row.className = "archive-row";
+    const cover = document.createElement("div"); cover.className = "archive-cover";
+    const fallback = document.createElement("span"); fallback.className = "archive-cover-fallback"; fallback.textContent = film.title.slice(0, 2).toUpperCase();
     const poster = document.createElement("img");
     poster.className = "archive-poster";
-    poster.src = film.poster;
+    poster.src = highResolutionPoster(film.poster);
     poster.alt = "";
     poster.loading = "lazy";
-    poster.addEventListener("error", () => { poster.hidden = true; });
+    poster.addEventListener("error", () => posterFallback(poster, film.poster));
+    cover.append(fallback, poster);
     const details = document.createElement("div"); details.className = "archive-details";
     const title = document.createElement("strong"); title.textContent = film.title;
     const meta = document.createElement("small"); meta.textContent = film.year + " · " + film.genres.map(genreName).join(" / ");
     details.append(title, meta);
     const remove = document.createElement("button"); remove.type = "button"; remove.className = "clear-button"; remove.textContent = t("unwatch");
     remove.addEventListener("click", () => { setWatched(filmKey(film), false); if (typeof redrawCurrentResults === "function") redrawCurrentResults(); });
-    row.append(poster, details, remove); list.append(row);
+    row.append(cover, details, remove); list.append(row);
   });
 }
 function syncSavedPreferences() {
