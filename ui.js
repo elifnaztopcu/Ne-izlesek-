@@ -82,11 +82,37 @@ function highResolutionPoster(url) {
     return source.href;
   } catch { return url; }
 }
-function posterFallback(image, original) {
-  if (original && image.getAttribute("src") !== original && !image.dataset.triedOriginal) {
+const posterOverrides = {
+  "Hachi: A Dog's Tale (2009)": "https://upload.wikimedia.org/wikipedia/en/b/be/Hachi_poster.jpg"
+};
+function posterSource(film) {
+  return posterOverrides[filmKey(film)] || window.filmPosterOverrides?.[filmKey(film)] || highResolutionPoster(film.poster);
+}
+async function posterFallback(image, original, title, year) {
+  if (image.dataset.posterLoading === "true") return;
+  if (original && image.getAttribute("src") !== original && !image.dataset.triedOriginal && !posterOverrides[title + " (" + year + ")"]) {
     image.dataset.triedOriginal = "true";
     image.src = original;
-  } else image.hidden = true;
+    return;
+  }
+  if (!title || image.dataset.triedWiki) { image.hidden = true; return; }
+  image.dataset.triedWiki = "true";
+  image.dataset.posterLoading = "true";
+  try {
+    for (const page of [title + " (" + year + " film)", title]) {
+      try {
+        const response = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(page), { signal: AbortSignal.timeout(8000) });
+        if (!response.ok) continue;
+        const data = await response.json();
+        const description = (data.description || "").toLowerCase();
+        if (!description.includes("film") || !description.includes(String(year)) || !data.thumbnail?.source) continue;
+        image.dataset.posterLoading = "false";
+        image.src = data.thumbnail.source;
+        return;
+      } catch { /* Try the next title. */ }
+    }
+  } finally { image.dataset.posterLoading = "false"; }
+  image.hidden = true;
 }
 const t = key => uiText[language][key] || key;
 const genreName = name => language === "en" ? (genreEnglish[name] || name) : name;
@@ -177,10 +203,10 @@ function renderArchive() {
     const fallback = document.createElement("span"); fallback.className = "archive-cover-fallback"; fallback.textContent = film.title.slice(0, 2).toUpperCase();
     const poster = document.createElement("img");
     poster.className = "archive-poster";
-    poster.src = highResolutionPoster(film.poster);
+    poster.src = posterSource(film);
     poster.alt = "";
     poster.loading = "lazy";
-    poster.addEventListener("error", () => posterFallback(poster, film.poster));
+    poster.addEventListener("error", () => posterFallback(poster, film.poster, film.title, film.year));
     cover.append(fallback, poster);
     const details = document.createElement("div"); details.className = "archive-details";
     const title = document.createElement("strong"); title.textContent = film.title;

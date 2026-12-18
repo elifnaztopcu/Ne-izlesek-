@@ -8,16 +8,18 @@ Film havuzunda 1.000 başlık bulunur. İzlenenleri arşive ekleyebilir ve sonra
 
 [Ne İzlesek? uygulamasını aç](https://neizlesekfilm.netlify.app/).
 
-![Ne İzlesek? paylaşım görseli](share-preview.png)
-
 ## Önce ve sonra
 
-Bu görüntüler yazılı tarif alanı ve seçim ekranındaki düzenlemeleri gösterir. Arşiv sayfası, geri bildirim penceresi ve dil seçimi daha sonra eklendi.
+Eski ekranlarla güncel ana ekranı ve film önerilerini karşılaştırabilirsin. Güncel arşiv görünümü de aşağıda yer alıyor.
 
 | Önce | Sonra |
 | --- | --- |
-| ![Önce ilk ekran](docs/screenshots/before/ilk-ekran.png) | ![Sonra ilk ekran](docs/screenshots/after/ilk-ekran.png) |
-| ![Önce öneriler](docs/screenshots/before/sonuclar.png) | ![Sonra öneriler](docs/screenshots/after/sonuclar.png) |
+| ![Önce ilk ekran](docs/screenshots/before/ilk-ekran.png) | ![Sonra ilk ekran](docs/screenshots/after-v2/ana-ekran.png) |
+| ![Önce öneriler](docs/screenshots/before/sonuclar.png) | ![Sonra öneriler](docs/screenshots/after-v2/film-onerileri.png) |
+
+### Güncel arşiv
+
+![İzlenen filmin kapaklı arşiv görünümü](docs/screenshots/after-v2/arsiv.png)
 
 `index.html` dosyasını tarayıcıda açabilir veya proje klasöründe `python -m http.server 8000` komutunu çalıştırıp `http://localhost:8000` adresinden deneyebilirsin. Uygulama üyelik istemez; seçimler tarayıcıda kalır. Posterler internet bağlantısı gerektirir.
 

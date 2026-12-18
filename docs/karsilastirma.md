@@ -1,6 +1,6 @@
 # Benzer film uygulamalarını deneme
 
-18 Aralık 2026'da Edge ile masaüstü ve 390 piksel telefon genişliğinde açtım. Tarayıcı çıktıları ve ekran görüntüleri [doğrulama klasöründe](screenshots/verification/sonuclar.json).
+Masaüstü ve 390 piksel telefon genişliğinde açtım. Tarayıcı çıktıları ve ekran görüntüleri [doğrulama klasöründe](screenshots/verification/sonuclar.json).
 
 ## MovieFinder
 
@@ -15,5 +15,3 @@
 - Ana sayfa 200 yanıtı verdi. Random pick düğmesi bir film detay sayfasına götürdü. Telefon genişliğinde yatay taşma ölçülmedi.
 - Detay sayfasına geçiş anlaşılır. Kişisel liste için giriş bağlantısı var. Hesap açma akışını denemedim.
 - Ne İzlesek? giriş istemeden üç film gösterir ve izlenenleri aynı tarayıcıda saklar.
-
-Önce denenen Random Movie Selector adresi 404 döndürdüğü için karşılaştırmaya alınmadı.

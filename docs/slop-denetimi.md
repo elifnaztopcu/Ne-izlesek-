@@ -1,7 +1,5 @@
 # V2 metin ve arayüz denetimi
 
-17 ve 18 Aralık 2026'da uygulamanın, README'nin ve etkileşimlerin üzerinden geçildi. Kararlar kullanıcı geri bildirimlerine ve akış incelemesine dayanıyor. V2 düzenlemeleri yerel dosyalara işlendi.
-
 ## Düzeltilenler
 
 ### 1. Film özetinin kesilmesi
@@ -31,7 +29,7 @@
 - Tarif kutusu “AI” diye tanıtılmıyor: yerel ve kural tabanlı filtre eşleştiriyor; gerçek AI kullandığına dair yanlış bir iddia yok.
 - Dizi ve belgesel kataloğu sonraki sürüm için kaydedildi. Yazılı tarif kural tabanlı çalışır.
 
-## 18 Aralık düzenlemeleri
+## 
 
 | Önce | Sonra |
 | --- | --- |

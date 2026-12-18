@@ -1,7 +1,5 @@
 # T1 okuma notları
 
-Elif, Fellow 2 için atanan kaynaklar D1 ve D4. Aşağıdaki notlar sunumda kendi örneklerimi seçmek için hazırlandı.
-
 ## D1 · Metin
 
 [Wikipedia — Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
