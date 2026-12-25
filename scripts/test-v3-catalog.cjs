@@ -1,0 +1,14 @@
+const assert = require('node:assert/strict'), fs = require('node:fs'), vm = require('node:vm');
+const data = {window:{}}; vm.createContext(data); for (const file of ['movies-data.js','recent-catalog.js']) vm.runInContext(fs.readFileSync(file,'utf8'),data);
+const films=data.window.movieCatalog; assert.equal(films.length,1034); assert.equal(data.window.recentCatalog.length,34); assert.equal(new Set(films.map(f=>f.title+' '+f.year)).size,films.length);
+assert(data.window.recentCatalog.every(f=>f.source.startsWith('https://') && f.verified==='2026-12-25' && f.minutes>0 && f.whyTr));
+const s=fs.readFileSync('app.js','utf8'); const f=s.slice(s.indexOf('function getMatches('),s.indexOf('function selectRecommendationPicks('));
+const context={films,document:{querySelector:()=>({checked:false})},watchedFilms:new Set(),filmKey:f=>f.title+' '+f.year};
+const match=vm.runInNewContext(f+'\ngetMatches;',context);
+const crit={moods:[],genres:[],avoids:[],maxMinutes:180,minYear:0,type:'any',platform:'any',era:'recent'};
+const newer=match({...crit,minYear:2024}).matches; assert(newer.length>10); assert(newer.every(m=>m.film.year>=2024));
+const shows=match({...crit,type:'series',platform:'Prime Video',young:true}).matches;assert(shows.length>=4);assert(shows.every(m=>m.film.type==='series'&&m.film.platforms.includes('Prime Video')&&m.film.tags.includes('young-adult')));
+const netflix=match({...crit,type:'movie',platform:'Netflix'}).matches; assert(netflix.length>=10 && netflix.every(m=>m.film.type==='movie'));
+const classics=match({...crit,era:'classic'}).matches; assert(classics.length>100&&classics.every(m=>m.film.year<2000));
+assert(match({...crit}).matches[0].film.year>=2024); assert(match({...crit,type:'series',platform:'Disney+'}).matches.length>0);assert(match({...crit,type:'series',platform:'HBO Max'}).matches.length>0);
+console.log('PASS: 1034 unique titles; 34 sourced additions; recent / classics / Netflix films / Prime youth series / Disney+ / HBO Max / recency priority.');
