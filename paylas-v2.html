@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f5ef" />
+    <meta name="description" content="Ruh hâlini veya kısa film tarifini yaz, 1.000 filmlik havuzdan üç öneri al." />
+    <title>Ne İzlesek? — Bu akşamın filmi</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content="Ne İzlesek?" />
+    <meta property="og:title" content="Ne İzlesek? — Bu akşamın filmi" />
+    <meta property="og:description" content="Ruh hâlini ya da kısa film tarifini yaz; üç öneri arasından seç." />
+    <meta property="og:url" content="https://neizlesekfilm.netlify.app/paylas-v2.html" />
+    <meta property="og:image" content="https://neizlesekfilm.netlify.app/share-preview-v2.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ne İzlesek? Bu akşam moduna uyan üç film önerisi al." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ne İzlesek? — Bu akşamın filmi" />
+    <meta name="twitter:description" content="Ruh hâlini ya da kısa film tarifini yaz; üç öneri arasından seç." />
+    <meta name="twitter:image" content="https://neizlesekfilm.netlify.app/share-preview-v2.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20261218-2" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Ne İzlesek ana sayfa">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>ne izlesek<span class="brand-dot">?</span></span>
+        </a>
+        <nav class="top-actions" aria-label="Quick actions">
+          <a id="archive-toggle" class="top-action" href="archive.html"><span aria-hidden="true">▤</span><span data-i18n="archiveButton">Arşiv</span><span id="archive-count" class="action-count">0</span></a>
+          <button id="feedback-toggle" class="top-action message-action" type="button" aria-haspopup="dialog"><span aria-hidden="true">▱</span><span data-i18n="messageButton">Geri bildirim</span></button>
+          <div class="language-switch" role="group" aria-label="Language"><button type="button" data-language="tr" aria-pressed="true">TR</button><button type="button" data-language="en" aria-pressed="false">EN</button></div>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-spark">✳</span> Karar uzadıysa filmi birlikte bulalım.</p>
+            <h1 id="hero-title">Ne izlesek<br /><span>bu akşam?</span></h1>
+            <p class="hero-text">İstersen ne aradığını yaz, istersen modunu seç. Sana uyan üç filmi bulalım.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-sun"></div>
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-ticket"><span>BU AKŞAM</span><strong>01</strong><i>✦</i></div>
+            <div class="art-star star-one">✦</div><div class="art-star star-two">✳</div>
+            <div class="art-caption">biraz<br />kendine<br />zaman ayır</div>
+          </div>
+        </section>
+
+        <section class="prompt-card" aria-labelledby="prompt-title">
+          <div class="prompt-copy">
+            <p class="step-label">KISA TARİFLE BUL</p>
+            <h2 id="prompt-title">Aklındaki filmi yaz</h2>
+            <p>Mod seçmeden, nasıl bir film aradığını anlat.</p>
+          </div>
+          <div class="prompt-search">
+            <label class="sr-only" for="film-prompt">Nasıl bir film arıyorsun?</label>
+            <textarea id="film-prompt" rows="2" placeholder="Örn. 2010 sonrası, komik ve 100 dakikadan kısa bir film"></textarea>
+            <button id="apply-prompt" type="button">Bu tarifle film bul <span aria-hidden="true">↗</span></button>
+            <p id="prompt-status" class="prompt-status" data-state="idle" aria-live="polite">Tarifini yaz, uygun filmleri bulalım. Metnin dış servise gönderilmez.</p>
+          </div>
+        </section>
+
+        <section class="picker-layout" aria-label="Film tercihleri">
+          <form id="preferences" class="preferences-card">
+            <div class="section-heading">
+              <div><p class="step-label">VEYA MODUNU SEÇ</p><h2>Modunu ve tercihlerini seç</h2></div>
+              <span class="heading-emoji" aria-hidden="true">☻</span>
+            </div>
+
+            <fieldset class="control-group">
+              <legend>Şu anki modun <span class="optional">· en fazla 3 seç</span></legend>
+              <div class="mood-grid">
+                <label class="mood-option mood-peach"><input type="checkbox" name="mood" value="guldur" /><span class="mood-face">☻</span><span>Kahkaha attırsın</span></label>
+                <label class="mood-option mood-lilac"><input type="checkbox" name="mood" value="isit" /><span class="mood-face">☺</span><span>İçimi ısıtsın</span></label>
+                <label class="mood-option mood-blue"><input type="checkbox" name="mood" value="merak" /><span class="mood-face">◉</span><span>Merakımı uyandırsın</span></label>
+                <label class="mood-option mood-pink"><input type="checkbox" name="mood" value="heyecan" /><span class="mood-face">✳</span><span>Adrenalin olsun</span></label>
+                <label class="mood-option mood-yellow"><input type="checkbox" name="mood" value="duygu" /><span class="mood-face">♡</span><span>Kalbime dokunsun</span></label>
+                <label class="mood-option mood-green"><input type="checkbox" name="mood" value="hafif" /><span class="mood-face">☁</span><span>Kafa dağıtmalık</span></label>
+                <label class="mood-option mood-pink"><input type="checkbox" name="mood" value="korku" /><span class="mood-face">☾</span><span>Ürpertecek bir şey</span></label>
+                <label class="mood-option mood-blue"><input type="checkbox" name="mood" value="terskose" /><span class="mood-face">↯</span><span>Ters köşe yapsın</span></label>
+                <label class="mood-option mood-lilac"><input type="checkbox" name="mood" value="dusun" /><span class="mood-face">⌁</span><span>Beynim çalışsın</span></label>
+                <label class="mood-option mood-yellow"><input type="checkbox" name="mood" value="ilham" /><span class="mood-face">✦</span><span>İlham versin</span></label>
+                <label class="mood-option mood-pink"><input type="checkbox" name="mood" value="romantik" /><span class="mood-face">♡</span><span>Romantik olsun</span></label>
+                <label class="mood-option mood-peach"><input type="checkbox" name="mood" value="nostalji" /><span class="mood-face">✧</span><span>Nostaljik olsun</span></label>
+                <p id="mood-hint" class="mood-hint" aria-live="polite"></p>
+              </div>
+            </fieldset>
+
+            <div class="split-controls">
+              <fieldset class="control-group compact-group">
+                <legend>Tür seç <span class="optional">· isteğe bağlı</span></legend>
+                <div class="chip-list" id="genre-list">
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Komedi" /><span>Komedi</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Romantik" /><span>Romantik</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Gizem" /><span>Gizem</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Macera" /><span>Macera</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Bilim kurgu" /><span>Bilim kurgu</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Animasyon" /><span>Animasyon</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Korku" /><span>Korku</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Gerilim" /><span>Gerilim</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Aksiyon" /><span>Aksiyon</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Dram" /><span>Dram</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Fantastik" /><span>Fantastik</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Suç" /><span>Suç</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Aile" /><span>Aile</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Biyografi" /><span>Biyografi</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Kara film" /><span>Kara film</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Müzik" /><span>Müzik</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Müzikal" /><span>Müzikal</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Savaş" /><span>Savaş</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Spor" /><span>Spor</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Tarih" /><span>Tarih</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="genre" value="Western" /><span>Western</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="control-group compact-group">
+                <legend>Bu akşam olmasın <span class="optional">· isteğe bağlı</span></legend>
+                <div class="chip-list">
+                  <label class="choice-chip avoid-chip"><input type="checkbox" name="avoid" value="yoğun gerilim" /><span>Yoğun gerilim</span></label>
+                  <label class="choice-chip avoid-chip"><input type="checkbox" name="avoid" value="korku" /><span>Korku</span></label>
+                  <label class="choice-chip avoid-chip"><input type="checkbox" name="avoid" value="üzücü ton" /><span>Üzücü ton</span></label>
+                  <label class="choice-chip avoid-chip"><input type="checkbox" name="avoid" value="şiddet" /><span>Şiddet</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <fieldset class="control-group year-group">
+              <label for="year-filter">Yayın yılı</label>
+              <select id="year-filter" name="year">
+                <option value="0">Tüm yıllar</option>
+                <option value="2000">2000 ve sonrası</option>
+                <option value="2010">2010 ve sonrası</option>
+                <option value="2015">2015 ve sonrası</option>
+              </select>
+            </fieldset>
+
+            <label class="watched-filter"><input id="exclude-watched" type="checkbox" /> <span data-i18n="excludeWatched">İzlediklerimi önerme</span></label>
+
+            <fieldset class="control-group time-group">
+              <legend class="time-legend"><span>Ne kadar vaktin var?</span><output id="runtime-output" for="runtime">120 dk</output></legend>
+              <input id="runtime" name="runtime" type="range" min="80" max="180" step="5" value="120" />
+              <div class="range-labels"><span>Kısa bir film</span><span>Uzun bir akşam</span></div>
+            </fieldset>
+
+            <button class="find-button" type="submit"><span class="button-spark">✦</span><span>Bize bir film bul</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            <p class="privacy-note"><span aria-hidden="true">♡</span> Tercihlerin cihazında kalır. Özet için yalnızca film konusu gönderilir.</p>
+          </form>
+
+          <aside id="results-panel" class="results-panel" aria-live="polite" aria-label="Film önerisi">
+            <div class="result-topline"><span class="result-label">FİLM ÖNERİLERİ</span><span class="result-count" id="result-count">MODUNU SEÇ</span></div>
+            <div id="result-content" class="result-content">
+              <div class="empty-illustration" aria-hidden="true">
+                <div class="empty-frame"><div class="empty-screen"><span class="screen-star">✦</span><span class="screen-play">▶</span><span class="screen-dot"></span></div><div class="empty-base"></div></div>
+                <div class="empty-spark spark-a">✷</div><div class="empty-spark spark-b">✦</div><div class="empty-spark spark-c">✳</div>
+              </div>
+              <h2>Bu akşam ne izlesek?</h2>
+              <p>Modunu seç; sana uyan üç film önerelim.</p>
+              <div class="empty-sticker"><span>✦</span> Modunu seç<br />3 film gör</div>
+            </div>
+            <div class="result-footer"><span class="footer-icon">◌</span><span>1.000 filmlik IMDb listesinden tercihlerine uyanları buluyoruz. Posterler IMDb görsel bağlantılarından gelir.</span></div>
+          </aside>
+        </section>
+
+        <dialog id="feedback-dialog" class="feedback-dialog" aria-labelledby="feedback-title">
+          <button id="feedback-close" class="panel-close" type="button" aria-label="Kapat / Close">×</button>
+        <section class="feedback-section" aria-labelledby="feedback-title">
+          <div><p class="step-label">BİZE SÖYLE</p><h2 id="feedback-title">Öneri tuttu mu?</h2><p class="feedback-copy">Ne izlediğini ve uygulamada neyi değiştireceğimizi yaz. İsim ya da e-posta gerekmez.</p></div>
+          <form id="feedback-form" class="feedback-form">
+            <label class="sr-only" for="feedback-message">Anonim geri bildirimin</label>
+            <textarea id="feedback-message" name="message" placeholder="Öneri tuttu mu? Ne eksikti?" required maxlength="1000"></textarea>
+            <input type="hidden" name="access_key" value="33a4620d-b37f-493b-8c8c-694c23283b1c" />
+            <input type="hidden" name="subject" value="Ne İzlesek? anonim geri bildirim" />
+            <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" />
+            <button type="submit" class="feedback-button">Anonim gönder <span aria-hidden="true">↗</span></button>
+            <p class="feedback-status" id="feedback-status" data-state="idle" aria-live="polite">Anonim geri bildirimin e-postayla iletilir.</p>
+          </form>
+        </section>
+        </dialog>
+      </main>
+
+      <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>ne izlesek<span class="brand-dot">?</span></span></a><span>İyi seyirler, güzel akşamlar.</span><a href="README.md" class="footer-link">Uygulama hakkında</a></footer>
+    </div>
+    <script src="movies-data.js?v=20261218-2"></script>
+    <script src="poster-overrides.js?v=20261218-1"></script>
+  <script src="ui.js?v=20261218-5"></script>
+    <script src="app.js?v=20261218-5"></script>
+    <script src="feedback.js?v=20261218-2"></script>
+  </body>
+</html>

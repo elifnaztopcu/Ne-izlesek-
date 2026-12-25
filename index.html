@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8f5ef" />
-    <meta name="description" content="Ruh hâlini veya kısa film tarifini yaz, 1.000 filmlik havuzdan üç öneri al." />
+    <meta name="description" content="Ruh hâlini veya kısa film tarifini yaz, film ve dizi kataloğundan üç öneri al." />
     <title>Ne İzlesek? — Bu akşamın filmi</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
@@ -13,18 +13,18 @@
     <meta property="og:title" content="Ne İzlesek? — Bu akşamın filmi" />
     <meta property="og:description" content="Ruh hâlini ya da kısa film tarifini yaz; üç öneri arasından seç." />
     <meta property="og:url" content="https://neizlesekfilm.netlify.app/" />
-    <meta property="og:image" content="https://neizlesekfilm.netlify.app/share-preview.png" />
+    <meta property="og:image" content="https://neizlesekfilm.netlify.app/share-preview-v2.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Ne İzlesek? Bu akşam moduna uyan üç film önerisi al." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Ne İzlesek? — Bu akşamın filmi" />
     <meta name="twitter:description" content="Ruh hâlini ya da kısa film tarifini yaz; üç öneri arasından seç." />
-    <meta name="twitter:image" content="https://neizlesekfilm.netlify.app/share-preview.png" />
+    <meta name="twitter:image" content="https://neizlesekfilm.netlify.app/share-preview-v2.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261218-2" />
+    <link rel="stylesheet" href="styles.css?v=20261225-3" />
   </head>
   <body>
     <div class="page-shell">
@@ -45,7 +45,7 @@
           <div class="hero-copy">
             <p class="eyebrow"><span class="eyebrow-spark">✳</span> Karar uzadıysa filmi birlikte bulalım.</p>
             <h1 id="hero-title">Ne izlesek<br /><span>bu akşam?</span></h1>
-            <p class="hero-text">İstersen ne aradığını yaz, istersen modunu seç. Sana uyan üç filmi bulalım.</p>
+            <p class="hero-text">İstersen ne aradığını yaz, istersen modunu seç. Sana uyan üç yapımı bulalım.</p>
           </div>
           <div class="hero-art" aria-hidden="true">
             <div class="art-sun"></div>
@@ -60,13 +60,13 @@
         <section class="prompt-card" aria-labelledby="prompt-title">
           <div class="prompt-copy">
             <p class="step-label">KISA TARİFLE BUL</p>
-            <h2 id="prompt-title">Aklındaki filmi yaz</h2>
-            <p>Mod seçmeden, nasıl bir film aradığını anlat.</p>
+            <h2 id="prompt-title">Aklındaki film veya diziyi yaz</h2>
+            <p>Mod seçmeden, nasıl bir yapım aradığını anlat.</p>
           </div>
           <div class="prompt-search">
             <label class="sr-only" for="film-prompt">Nasıl bir film arıyorsun?</label>
             <textarea id="film-prompt" rows="2" placeholder="Örn. 2010 sonrası, komik ve 100 dakikadan kısa bir film"></textarea>
-            <button id="apply-prompt" type="button">Bu tarifle film bul <span aria-hidden="true">↗</span></button>
+            <button id="apply-prompt" type="button">Bu tarifle öneri bul <span aria-hidden="true">↗</span></button>
             <p id="prompt-status" class="prompt-status" data-state="idle" aria-live="polite">Tarifini yaz, uygun filmleri bulalım. Metnin dış servise gönderilmez.</p>
           </div>
         </section>
@@ -136,6 +136,15 @@
               </fieldset>
             </div>
 
+            <fieldset class="control-group year-group catalog-filters">
+              <label for="media-type" data-i18n="mediaType">Ne izlemek istersin?</label>
+              <select id="media-type"><option value="any" data-i18n="anyMedia">Film veya dizi</option><option value="movie" data-i18n="movie">Film</option><option value="series" data-i18n="series">Dizi</option></select>
+              <label for="era-filter" data-i18n="era">Yapım tercihi</label>
+              <select id="era-filter"><option value="recent" data-i18n="recent">Güncel yapımlara öncelik ver</option><option value="classic" data-i18n="classic">Zamansız klasikler (2000 öncesi)</option><option value="any" data-i18n="anyEra">Fark etmez</option></select>
+              <label for="platform-filter" data-i18n="platform">Yayın platformu (kaynak bilgisi)</label>
+              <select id="platform-filter"><option value="any" data-i18n="anyPlatform">Tüm platformlar</option><option>Netflix</option><option>Prime Video</option><option>Disney+</option><option>HBO Max</option></select>
+              <p class="catalog-note" data-i18n="platformNote">Platform bilgisi kaynakta belirtilen yayıncıdır; Türkiye’deki erişim değişebilir.</p>
+            </fieldset>
             <fieldset class="control-group year-group">
               <label for="year-filter">Yayın yılı</label>
               <select id="year-filter" name="year">
@@ -143,6 +152,9 @@
                 <option value="2000">2000 ve sonrası</option>
                 <option value="2010">2010 ve sonrası</option>
                 <option value="2015">2015 ve sonrası</option>
+                <option value="2021">2021 ve sonrası</option>
+                <option value="2024">2024 ve sonrası</option>
+                <option value="2026">2026 ve sonrası</option>
               </select>
             </fieldset>
 
@@ -150,26 +162,26 @@
 
             <fieldset class="control-group time-group">
               <legend class="time-legend"><span>Ne kadar vaktin var?</span><output id="runtime-output" for="runtime">120 dk</output></legend>
-              <input id="runtime" name="runtime" type="range" min="80" max="180" step="5" value="120" />
+              <input id="runtime" name="runtime" type="range" min="20" max="180" step="5" value="120" />
               <div class="range-labels"><span>Kısa bir film</span><span>Uzun bir akşam</span></div>
             </fieldset>
 
-            <button class="find-button" type="submit"><span class="button-spark">✦</span><span>Bize bir film bul</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            <button class="find-button" type="submit"><span class="button-spark">✦</span><span>Bize bir öneri bul</span><span class="button-arrow" aria-hidden="true">↗</span></button>
             <p class="privacy-note"><span aria-hidden="true">♡</span> Tercihlerin cihazında kalır. Özet için yalnızca film konusu gönderilir.</p>
           </form>
 
           <aside id="results-panel" class="results-panel" aria-live="polite" aria-label="Film önerisi">
-            <div class="result-topline"><span class="result-label">FİLM ÖNERİLERİ</span><span class="result-count" id="result-count">MODUNU SEÇ</span></div>
+            <div class="result-topline"><span class="result-label">FİLM & DİZİ ÖNERİLERİ</span><span class="result-count" id="result-count">MODUNU SEÇ</span></div>
             <div id="result-content" class="result-content">
               <div class="empty-illustration" aria-hidden="true">
                 <div class="empty-frame"><div class="empty-screen"><span class="screen-star">✦</span><span class="screen-play">▶</span><span class="screen-dot"></span></div><div class="empty-base"></div></div>
                 <div class="empty-spark spark-a">✷</div><div class="empty-spark spark-b">✦</div><div class="empty-spark spark-c">✳</div>
               </div>
               <h2>Bu akşam ne izlesek?</h2>
-              <p>Modunu seç; sana uyan üç film önerelim.</p>
+              <p>Modunu seç; sana uyan üç yapım önerelim.</p>
               <div class="empty-sticker"><span>✦</span> Modunu seç<br />3 film gör</div>
             </div>
-            <div class="result-footer"><span class="footer-icon">◌</span><span>1.000 filmlik IMDb listesinden tercihlerine uyanları buluyoruz. Posterler IMDb görsel bağlantılarından gelir.</span></div>
+            <div class="result-footer"><span class="footer-icon">◌</span><span>IMDb klasiklerinden ve kaynaklı güncel film/dizi kataloğundan eşleşmeler buluyoruz. Platform ve süre bilgisi kaynaklara göre değişebilir.</span></div>
           </aside>
         </section>
 
@@ -193,9 +205,10 @@
       <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>ne izlesek<span class="brand-dot">?</span></span></a><span>İyi seyirler, güzel akşamlar.</span><a href="README.md" class="footer-link">Uygulama hakkında</a></footer>
     </div>
     <script src="movies-data.js?v=20261218-2"></script>
+    <script src="recent-catalog.js?v=20261225-3"></script>
     <script src="poster-overrides.js?v=20261218-1"></script>
-  <script src="ui.js?v=20261218-5"></script>
-    <script src="app.js?v=20261218-5"></script>
+  <script src="ui.js?v=20261225-3"></script>
+    <script src="app.js?v=20261225-3"></script>
     <script src="feedback.js?v=20261218-2"></script>
   </body>
 </html>

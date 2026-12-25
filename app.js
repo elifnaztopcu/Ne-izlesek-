@@ -103,16 +103,21 @@ function applyPrompt() {
   const genres = promptGenreRules.filter(([, phrases]) => phrases.some(phrase => hasPromptPhrase(query, phrase))).map(([genre]) => genre);
   const yearMatch = query.match(/\b(19\d{2}|20\d{2})\b/);
   const runtimeMatch = query.match(/\b(\d{1,3})\s*(dk|dakika\w*|sa\w*|minutes?|mins?|hours?|hrs?)\b/);
-  const unsupported = /\b(dizi|belgesel|series|documentary)\b/.test(query);
-  if (!moods.length && !genres.length && !yearMatch && !runtimeMatch) {
+  const unsupported = /\b(belgesel|documentary)\b/.test(query);
+  const type = /\b(dizi\w*|series|tv show\w*)\b/.test(query) ? "series" : /\b(film\w*|movie\w*)\b/.test(query) ? "movie" : "any";
+  const platform = /netflix/.test(query) ? "Netflix" : /prime video|amazon/.test(query) ? "Prime Video" : /disney/.test(query) ? "Disney+" : /hbo|max platform/.test(query) ? "HBO Max" : "any";
+  const era = /klasik|nostalji|classic/.test(query) ? "classic" : "recent";
+  const young = /genclik|genc\b|teen|young adult|lise|universite/.test(query);
+  if (!moods.length && !genres.length && !yearMatch && !runtimeMatch && type === "any" && platform === "any" && !young && !/guncel|yeni|recent|new|klasik|classic/.test(query)) {
     promptStatus.textContent = unsupported
       ? t("promptUnsupported") : t("promptUnknown");
     promptStatus.dataset.state = "error";
     return;
   }
 
+  if (unsupported) { promptStatus.textContent = language === "en" ? "Documentaries are not yet supported." : "Belgeseller henüz desteklenmiyor."; promptStatus.dataset.state = "error"; return; }
   const duration = runtimeMatch ? Number(runtimeMatch[1]) * (/^(sa|hour|hr)/.test(runtimeMatch[2]) ? 60 : 1) : 240;
-  activePromptCriteria = { moods, genres, minYear: yearMatch ? Number(yearMatch[1]) : 0, maxMinutes: duration, avoids: [] };
+  activePromptCriteria = { moods, genres, minYear: yearMatch ? Number(yearMatch[1]) : 0, maxMinutes: duration, avoids: [], type, platform, era, young };
   shownTitles.clear();
   previousPicks.clear();
   const matchingCount = getMatches(activePromptCriteria).matches.length;
@@ -138,6 +143,7 @@ async function translatePlot(film, index) {
     paragraph.dataset.state = "ready";
     return;
   }
+  if (film.whyTr) { paragraph.textContent = film.whyTr; paragraph.dataset.state = "ready"; return; }
   if (translatedPlots.has(key)) {
     paragraph.textContent = translatedPlots.get(key);
     paragraph.dataset.state = "ready";
@@ -160,8 +166,8 @@ async function translatePlot(film, index) {
   } catch {
     const current = document.querySelector(`#plot-${index}`);
     if (language === "tr" && current?.dataset.filmKey === key) {
-      current.textContent = t("plotError");
-      current.dataset.state = "error";
+      current.textContent = film.why ? `${t("plotFallback")} ${film.why}` : t("plotError");
+      current.dataset.state = film.why ? "fallback" : "error";
     }
   }
 }
@@ -172,20 +178,48 @@ function getMatches(promptCriteria = null) {
   const avoids = promptCriteria ? promptCriteria.avoids : selectedValues("avoid");
   const maxMinutes = promptCriteria ? promptCriteria.maxMinutes : Number(runtime.value);
   const minYear = promptCriteria ? promptCriteria.minYear : Number(yearFilter.value);
-  if (!moods.length && !promptCriteria) return { error: "mood" };
+  const type = promptCriteria?.type || document.querySelector("#media-type")?.value || "any";
+  const platform = promptCriteria?.platform || document.querySelector("#platform-filter")?.value || "any";
+  const era = promptCriteria?.era || document.querySelector("#era-filter")?.value || "recent";
+  const young = !!promptCriteria?.young;
+  if (!moods.length && !genres.length && !promptCriteria && type === "any" && platform === "any" && !minYear && era !== "classic") return { error: "mood" };
 
   const matches = films
-    .filter(film => (!document.querySelector("#exclude-watched").checked || !watchedFilms.has(filmKey(film))) && film.minutes <= maxMinutes && film.year >= minYear && (!moods.length || moods.some(mood => film.moods.includes(mood))) && (!genres.length || genres.some(genre => film.genres.includes(genre))) && !avoids.some(tag => (film.content || []).includes(tag)))
+    .filter(film => (!document.querySelector("#exclude-watched").checked || !watchedFilms.has(filmKey(film))) && film.minutes <= maxMinutes && film.year >= minYear && (type === "any" || (film.type || "movie") === type) && (platform === "any" || (film.platforms || []).includes(platform)) && (era !== "classic" || film.year < 2000) && (!young || (film.tags || []).includes("young-adult")) && (!moods.length || moods.some(mood => film.moods.includes(mood))) && (!genres.length || genres.some(genre => film.genres.includes(genre))) && !avoids.some(tag => (film.content || []).includes(tag)))
     .map(film => {
       const genreHits = genres.filter(genre => film.genres.includes(genre)).length;
       const moodHits = moods.filter(mood => film.moods.includes(mood)).length;
       // Put films whose main genre matches the request ahead of cross-genre titles.
       const leadGenreHit = genres.includes(film.genres[0]) ? 10 : 0;
-      const score = 4 + moodHits * 2 + genreHits * 3 + leadGenreHit + (film.minutes <= maxMinutes - 20 ? 1 : 0);
+      // Recency is a preference, not a replacement for mood and genre matching.
+      const recency = era === "recent" ? (film.year >= 2024 ? 8 : film.year >= 2021 ? 6 : film.year >= 2015 ? 2 : 0) : 0;
+      const score = 4 + moodHits * 4 + genreHits * 5 + leadGenreHit + recency + (young ? 3 : 0);
       return { film, score, genreHits };
     })
     .sort((a, b) => b.score - a.score || a.film.minutes - b.film.minutes);
   return { matches };
+}
+
+function selectRecommendationPicks(matches, seen, previous, random = Math.random) {
+  const keyFor = match => `${match.film.title} (${match.film.year})`;
+  const needed = Math.min(3, matches.length);
+  const byScore = group => {
+    const scores = new Map();
+    group.forEach(match => scores.set(match.score, [...(scores.get(match.score) || []), match]));
+    return [...scores.keys()].sort((a, b) => b - a).flatMap(score => {
+      const bucket = scores.get(score);
+      for (let j = bucket.length - 1; j > 0; j--) {
+        const k = Math.floor(random() * (j + 1));
+        [bucket[j], bucket[k]] = [bucket[k], bucket[j]];
+      }
+      return bucket;
+    });
+  };
+  // Relevance remains the ordering within each group; diversity takes priority across groups.
+  const unseen = matches.filter(match => !previous.has(keyFor(match)) && !seen.has(keyFor(match)));
+  const older = matches.filter(match => !previous.has(keyFor(match)) && seen.has(keyFor(match)));
+  const repeated = matches.filter(match => previous.has(keyFor(match)));
+  return [...byScore(unseen), ...byScore(older), ...byScore(repeated)].slice(0, needed);
 }
 
 function renderRecommendation(promptCriteria = null) {
@@ -204,31 +238,13 @@ function renderRecommendation(promptCriteria = null) {
     document.querySelector(".reset-filters").addEventListener("click", () => {
       document.querySelectorAll('input[name="avoid"],input[name="genre"]').forEach(input => { input.checked = false; });
       document.querySelector("#exclude-watched").checked = false;
-      runtime.value = "145"; runtimeOutput.value = "145 " + t("minutes"); yearFilter.value = "0"; activePromptCriteria = null; renderRecommendation();
+      runtime.value = "145"; runtimeOutput.value = "145 " + t("minutes"); yearFilter.value = "0"; document.querySelector("#media-type").value = "any"; document.querySelector("#platform-filter").value = "any"; document.querySelector("#era-filter").value = "any"; activePromptCriteria = null; renderRecommendation();
     });
     return;
   }
 
   const keyFor = match => `${match.film.title} (${match.film.year})`;
-  const needed = Math.min(3, matches.length);
-  let fresh = matches.filter(match => !shownTitles.has(keyFor(match)));
-  if (fresh.length < needed) {
-    const notInPrevious = matches.filter(match => !previousPicks.has(keyFor(match)) && !fresh.some(item => keyFor(item) === keyFor(match)));
-    fresh = [...fresh, ...notInPrevious];
-  }
-  if (fresh.length < needed) {
-    const fill = matches.filter(match => !fresh.some(item => keyFor(item) === keyFor(match)));
-    fresh = [...fresh, ...fill];
-  }
-  if (fresh.length < needed) { shownTitles.clear(); fresh = matches; }
-  const byScore = new Map();
-  fresh.forEach(match => byScore.set(match.score, [...(byScore.get(match.score) || []), match]));
-  const ordered = [...byScore.keys()].sort((a, b) => b - a).flatMap(score => byScore.get(score).sort(() => Math.random() - 0.5));
-  const picks = ordered.slice(0, needed);
-  if (matches.length > needed && picks.every(match => previousPicks.has(keyFor(match)))) {
-    const replacement = matches.find(match => !previousPicks.has(keyFor(match)) && !picks.some(item => keyFor(item) === keyFor(match)));
-    if (replacement) picks[picks.length - 1] = replacement;
-  }
+  const picks = selectRecommendationPicks(matches, shownTitles, previousPicks);
   picks.forEach(match => shownTitles.add(keyFor(match)));
   previousPicks = new Set(picks.map(keyFor));
   currentPicks = picks;
@@ -243,16 +259,17 @@ function redrawCurrentResults() {
   resultCount.textContent = matchCount + " " + t("matches");
   resultContent.innerHTML = `<div class="recommendation-list">${picks.map(({ film }, index) => `
     <article class="recommendation-card">
-      <div class="match-art" style="background:${palettes[index % palettes.length]}"><img class="poster-image" id="poster-${index}" src="${escapeHtml(posterSource(film))}" data-original="${escapeHtml(film.poster)}" alt="${escapeHtml(film.title)} film kapağı" loading="lazy" /><span class="art-symbol" aria-hidden="true">${escapeHtml(film.title.slice(0, 2).toUpperCase())}</span><span class="art-year" aria-hidden="true">${film.year}</span></div>
+      <div class="match-art" style="background:${palettes[index % palettes.length]}"><img class="poster-image" id="poster-${index}" ${posterSource(film) ? `src="${escapeHtml(posterSource(film))}"` : "hidden"} data-original="${escapeHtml(film.poster)}" alt="${escapeHtml(film.title)} film kapağı" loading="lazy" /><span class="art-symbol" aria-hidden="true">${escapeHtml(film.title.slice(0, 2).toUpperCase())}</span><span class="art-year" aria-hidden="true">${film.year}</span></div>
       <div class="film-details"><div class="film-tags">${film.genres.slice(0, 2).map(tag => `<span class="film-tag">${escapeHtml(genreName(tag))}</span>`).join("")}</div>
-        <h2 class="film-title">${escapeHtml(film.title)}</h2><div class="film-meta">${film.minutes} ${t("minutes")} <span aria-hidden="true">·</span> ${film.genres.map(tag => escapeHtml(genreName(tag))).join(" / ")}</div><a class="imdb-link" href="https://www.imdb.com/find/?q=${encodeURIComponent(film.title)}" target="_blank" rel="noopener noreferrer">${t("imdb")} ↗</a>
+        <h2 class="film-title">${escapeHtml(film.title)}</h2><div class="film-meta">${film.minutes} ${t(film.type === "series" ? "episode" : "minutes")} <span aria-hidden="true">·</span> ${t(film.type === "series" ? "series" : "movie")} ${film.platforms?.length ? " · " + escapeHtml(film.platforms.join(" / ")) : ""}</div><a class="imdb-link" href="https://www.imdb.com/find/?q=${encodeURIComponent(film.title)}" target="_blank" rel="noopener noreferrer">${t("imdb")} ↗</a>${film.source ? `<a class="imdb-link source-link" href="${escapeHtml(film.source)}" target="_blank" rel="noopener noreferrer">${t("source")} ↗</a>` : ""}
         <p class="film-why" id="plot-${index}" data-state="loading" data-film-key="${escapeHtml(filmKey(film))}" aria-live="polite">${t("loading")}</p>
         <button class="watch-toggle" type="button" data-index="${index}" aria-pressed="${watchedFilms.has(filmKey(film))}">${t("watched")}</button></div>
-    </article>`).join("")}</div>${matchCount <= 3 ? `<p class="repeat-note">${t("repeat")} ${matchCount} ${t("repeatEnd")}</p>` : ""}<button class="another-button refresh-list" type="button">${t("refresh")} <span aria-hidden="true">↻</span></button>`;
+    </article>`).join("")}</div>${matchCount < 6 ? `<p class="repeat-note">${t("repeat")} ${matchCount} ${t("repeatEnd")}</p>` : ""}<button class="another-button refresh-list" type="button">${t("refresh")} <span aria-hidden="true">↻</span></button>`;
   resultContent.querySelectorAll(".poster-image").forEach((image, index) => {
     const film = picks[index].film;
     image.onerror = () => posterFallback(image, image.dataset.original, film.title, film.year);
-    if (!image.dataset.original && !posterOverrides[filmKey(film)]) posterFallback(image, "", film.title, film.year);
+    if (film.type === "series" && !image.dataset.original) loadSeriesPoster(image, film);
+    else if (!image.dataset.original && !posterOverrides[filmKey(film)]) { image.hidden = false; posterFallback(image, "", film.title, film.year); }
   });
   picks.forEach(({ film }, index) => translatePlot(film, index));
   document.querySelector(".refresh-list").addEventListener("click", () => renderRecommendation(activePromptCriteria));

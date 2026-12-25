@@ -1,37 +1,39 @@
 const uiText = {
   tr: {
+    mediaType:"Ne izlemek istersin?", anyMedia:"Film veya dizi", movie:"Film", series:"Dizi", era:"Yapım tercihi", recent:"Güncel yapımlara öncelik ver", classic:"Zamansız klasikler (2000 öncesi)", anyEra:"Fark etmez", platform:"Yayın platformu (kaynak bilgisi)", anyPlatform:"Tüm platformlar", platformNote:"Platform bilgisi kaynakta belirtilen yayıncıdır; Türkiye’deki erişim değişebilir.", episode:"dk/bölüm (yaklaşık)", source:"Kaynağı incele",
     archiveButton: "Arşiv", messageButton: "Geri bildirim", excludeWatched: "İzlediklerimi önerme",
     yourLibrary: "FİLM KÜTÜPHANEN", archiveTitle: "İzlediklerim", backToSuggestions: "Önerilere dön",
     watched: "İzledim", unwatch: "Kaldır", emptyArchive: "Henüz film işaretlemedin. Önerilerde ‘İzledim’ düğmesini kullanabilirsin.",
-    minutes: "dk", imdb: "IMDb'de incele", loading: "Konu özeti hazırlanıyor…", plotError: "Konu özeti şu anda yüklenemedi.",
-    results: "FİLM ÖNERİLERİ", choose: "MODUNU SEÇ", matches: "FİLM UYUYOR", refresh: "Yeni 3 film öner",
+    minutes: "dk", imdb: "IMDb'de incele", loading: "Konu özeti hazırlanıyor…", plotError: "Konu özeti şu anda yüklenemedi.", plotFallback: "Türkçe çeviri şu anda kullanılamıyor. Orijinal İngilizce özet:",
+    results: "FİLM & DİZİ ÖNERİLERİ", choose: "MODUNU SEÇ", matches: "YAPIM UYUYOR", refresh: "Yeni 3 öneri göster",
     maxMoods: "En fazla üç mod seçebilirsin.", noChoice: "ÖNCE BİR TERCİHİNİ ANLAT",
     feeling: "Bu akşam nasıl hissediyorsun?", chooseHelp: "Bir mod seç ya da yukarıdaki kutuya nasıl bir film aradığını yaz.",
     noMatch: "BU KEZ EŞLEŞME YOK", noMatchTitle: "Bu filtrelerle film bulamadım.",
     noMatchHelp: "Süreyi artırmayı ya da seçtiğin türlerden birini kaldırmayı dene.", reset: "Filtreleri gevşet",
     repeat: "Bu seçimlerle yalnızca", repeatEnd: "film eşleşti; liste yenilenince filmler tekrar görünebilir.",
-    promptEmpty: "Önce nasıl bir film aradığını yaz.", promptUnsupported: "Dizi ve belgesel henüz film kataloğumuzda yok. Filmler için tür, mod, yıl veya süre yazabilirsin.",
+    promptEmpty: "Önce nasıl bir film aradığını yaz.", promptUnsupported: "Belgeseller henüz katalogda yok. Film veya dizi için tür, mod, yıl veya süre yazabilirsin.",
     promptUnknown: "Tarifinden bir filtre yakalayamadım. Örn. “2010 sonrası, komik ve 100 dakikadan kısa”.",
-    found: "Tarifine uygun", foundEnd: "film buldum.", noPromptMatch: "Bu tarifle eşleşen film bulamadım. Türünü ya da süresini değiştirip dene.",
-    unsupportedNote: " Dizi ve belgesel henüz film kataloğumuzda yok.",
+    found: "Tarifine uygun", foundEnd: "yapım buldum.", noPromptMatch: "Bu tarifle eşleşen film bulamadım. Türünü ya da süresini değiştirip dene.",
+    unsupportedNote: " Belgeseller henüz katalogda yok.",
     sending: "Gönderiliyor…", sendingStatus: "Geri bildirimin gönderiliyor…", sent: "Geldi, teşekkürler! Geri bildirimin anonim olarak iletildi.",
     sendError: "Gönderilemedi. İnternet bağlantını ve erişim anahtarını kontrol et.", send: "Anonim gönder"
   },
   en: {
+    mediaType:"What would you like to watch?", anyMedia:"Movie or series", movie:"Movie", series:"Series", era:"Release preference", recent:"Prioritize recent titles", classic:"Timeless classics (before 2000)", anyEra:"No preference", platform:"Original / listed platform", anyPlatform:"All platforms", platformNote:"Platform is the listed broadcaster; availability varies by country.", episode:"min/episode (approx.)", source:"View source",
     archiveButton: "Archive", messageButton: "Feedback", excludeWatched: "Exclude watched films",
     yourLibrary: "YOUR FILM LIBRARY", archiveTitle: "Watched films", backToSuggestions: "Back to suggestions",
     watched: "Watched", unwatch: "Remove", emptyArchive: "No films saved yet. Use the Watched button on a suggestion.",
-    minutes: "min", imdb: "View on IMDb", loading: "Loading the synopsis…", plotError: "The synopsis could not be loaded.",
-    results: "FILM SUGGESTIONS", choose: "CHOOSE A MOOD", matches: "MATCHES", refresh: "Suggest 3 more",
+    minutes: "min", imdb: "View on IMDb", loading: "Loading the synopsis…", plotError: "The synopsis could not be loaded.", plotFallback: "Translation is currently unavailable. Original English synopsis:",
+    results: "MOVIE & SERIES SUGGESTIONS", choose: "CHOOSE A MOOD", matches: "MATCHES", refresh: "Suggest 3 more",
     maxMoods: "You can choose up to three moods.", noChoice: "CHOOSE A PREFERENCE FIRST",
     feeling: "How are you feeling tonight?", chooseHelp: "Choose a mood or describe your film in the box above.",
     noMatch: "NO MATCHES", noMatchTitle: "No films match these filters.",
     noMatchHelp: "Try allowing more time or removing a genre.", reset: "Relax filters",
     repeat: "Only", repeatEnd: "films match these choices, so they may appear again.",
-    promptEmpty: "Describe the film you are looking for first.", promptUnsupported: "Series and documentaries are not in our film catalog yet. Try a genre, mood, year or duration.",
+    promptEmpty: "Describe the film you are looking for first.", promptUnsupported: "Documentaries are not in the catalog yet. Try a movie or series genre, mood, year or duration.",
     promptUnknown: "I couldn't identify a filter. Try “a funny film after 2010 under 100 minutes”.",
-    found: "Found", foundEnd: "films matching your description.", noPromptMatch: "No films match this description. Try changing the genre or duration.",
-    unsupportedNote: " Series and documentaries are not in the film catalog yet.",
+    found: "Found", foundEnd: "titles matching your description.", noPromptMatch: "No films match this description. Try changing the genre or duration.",
+    unsupportedNote: " Documentaries are not in the catalog yet.",
     sending: "Sending…", sendingStatus: "Sending your feedback…", sent: "Thank you! Your anonymous feedback was sent.",
     sendError: "Couldn't send. Check your connection and access key.", send: "Send anonymously"
   }
@@ -44,14 +46,14 @@ const genreEnglish = {
 };
 const staticEnglish = {
   ".eyebrow":"Karar uzadıysa filmi birlikte bulalım.",
-  ".hero-text":"Describe a film or choose a mood. We'll find three films for you.",
-  ".prompt-copy .step-label":"SEARCH BY DESCRIPTION", "#prompt-title":"Describe your film",
+  ".hero-text":"Describe a film or choose a mood. We'll find three titles for you.",
+  ".prompt-copy .step-label":"SEARCH BY DESCRIPTION", "#prompt-title":"Describe a movie or series",
   ".prompt-copy > p:last-child":"Tell us what you want to watch without selecting a mood.",
-  ".prompt-search .sr-only":"What kind of film are you looking for?", "#apply-prompt":"Find films ↗",
+  ".prompt-search .sr-only":"What kind of film are you looking for?", "#apply-prompt":"Find suggestions ↗",
   "#prompt-status":"Describe a film to find matches. Your text stays on this device.",
   ".section-heading .step-label":"OR CHOOSE A MOOD", ".section-heading h2":"Choose your preferences",
-  ".year-group label":"Release year", ".range-labels span:first-child":"Short film",
-  ".range-labels span:last-child":"A long evening", ".find-button > span:nth-child(2)":"Find us a film",
+  ".year-group label[for=year-filter]":"Release year", ".range-labels span:first-child":"Short watch",
+  ".range-labels span:last-child":"A long evening", ".find-button > span:nth-child(2)":"Find a suggestion",
   ".privacy-note":"Your preferences stay on this device. Only the film synopsis is sent for translation.",
   ".feedback-section .step-label":"TELL US", "#feedback-title":"Did the suggestion work?",
   ".feedback-copy":"Tell us what you watched and what we could improve. No name or email needed.",
@@ -59,7 +61,7 @@ const staticEnglish = {
   "#feedback-status":"Your anonymous feedback is sent by email.", ".site-footer > span":"Enjoy your evening.",
   ".footer-link":"About the app", ".result-label":"FILM SUGGESTIONS",
   ".result-content > h2":"What should we watch tonight?", ".result-content > p":"Choose a mood and we'll suggest three films.",
-  ".result-footer > span:last-child":"We find matches in a list of 1,000 IMDb films. Posters come from IMDb image links."
+  ".result-footer > span:last-child":"We match IMDb classics and sourced recent movies and series. Platform and runtime information may vary."
 };
 const moodEnglish = {
   guldur:"Make me laugh", isit:"Warm and comforting", merak:"Spark my curiosity", heyecan:"Get my heart racing",
@@ -113,6 +115,17 @@ async function posterFallback(image, original, title, year) {
     }
   } finally { image.dataset.posterLoading = "false"; }
   image.hidden = true;
+}
+async function loadSeriesPoster(image, film) {
+  const id = film.source?.match(/tvmaze\.com\/shows\/(\d+)\//)?.[1];
+  if (!id) { image.hidden = true; return; }
+  try {
+    const response = await fetch(`https://api.tvmaze.com/shows/${id}`, {signal: AbortSignal.timeout(8000)});
+    if (!response.ok) throw new Error('Poster unavailable');
+    const data = await response.json();
+    if (String(data.id) !== id || !data.image?.original?.startsWith('https://')) throw new Error('Poster missing');
+    image.src = data.image.original; image.hidden = false;
+  } catch { image.hidden = true; }
 }
 const t = key => uiText[language][key] || key;
 const genreName = name => language === "en" ? (genreEnglish[name] || name) : name;
@@ -203,14 +216,15 @@ function renderArchive() {
     const fallback = document.createElement("span"); fallback.className = "archive-cover-fallback"; fallback.textContent = film.title.slice(0, 2).toUpperCase();
     const poster = document.createElement("img");
     poster.className = "archive-poster";
-    poster.src = posterSource(film);
+    if (posterSource(film)) poster.src = posterSource(film); else poster.hidden = true;
     poster.alt = "";
     poster.loading = "lazy";
     poster.addEventListener("error", () => posterFallback(poster, film.poster, film.title, film.year));
+    if (!posterSource(film) && film.type === "series") loadSeriesPoster(poster, film);
     cover.append(fallback, poster);
     const details = document.createElement("div"); details.className = "archive-details";
     const title = document.createElement("strong"); title.textContent = film.title;
-    const meta = document.createElement("small"); meta.textContent = film.year + " · " + film.genres.map(genreName).join(" / ");
+    const meta = document.createElement("small"); meta.textContent = film.year + " · " + t(film.type === "series" ? "series" : "movie") + " · " + film.genres.map(genreName).join(" / ");
     details.append(title, meta);
     const remove = document.createElement("button"); remove.type = "button"; remove.className = "clear-button"; remove.textContent = t("unwatch");
     remove.addEventListener("click", () => { setWatched(filmKey(film), false); if (typeof redrawCurrentResults === "function") redrawCurrentResults(); });
