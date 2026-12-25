@@ -46,3 +46,19 @@ Elif, uygulamayı ekip dışından üç arkadaşına gönderdiğini ve üçünü
 | Arkadaş 3 | Elif'in aktarımına göre beğendi. | Ek değişiklik yok, somut sorun bildirilmedi. |
 
 T6'nın gözlem kısmı için arkadaşlar kullanırken takıldıkları yer varsa sonradan eklenmeli.
+
+## Week 3 — 25 Aralık 2026
+
+Önceki geri bildirimlerde yeni üç film önerisi düğmesinin aynı filmleri tekrarlaması belirtildiği için sıralamayı değiştirdim: en az altı eşleşme varsa peş peşe iki liste tamamen farklı, daha az eşleşmede ise tekrar en az düzeyde tutuluyor. Film özetinin eksik görünmesiyle ilgili geri bildirim doğrultusunda, Türkçe çeviri servisi yanıt vermezse artık açıklayıcı bir uyarıyla birlikte orijinal İngilizce özeti gösteriyorum; böylece kullanıcı film hakkında bilgi almaya devam edebiliyor. Seçim mantığı ve çeviri hatası senaryosunu `node scripts/test-week3-improvements.cjs` ile doğruladım; gerçek MyMemory servisinin erişimini ve yeni yayının canlı durumunu bu test doğrulamıyor.
+
+### Rakip ve kendi uygulamamın ekran görüntüleri
+
+| MovieFinder | Ne İzlesek? |
+| --- | --- |
+| ![MovieFinder ekranı](screenshots/verification/movie-finder.png) | ![Ne İzlesek? öneri ekranı](screenshots/after-v2/film-onerileri.png) |
+
+MovieFinder katalog taramasına odaklanırken Ne İzlesek? seçilen mod ve süreye göre üç öneri sunuyor. Ekran görüntüleri önceki doğrulama ve v2 sürümüne ait; Week 3 güncellemesi için yeni canlı ekran görüntüsü değildir.
+
+### V3 — güncellik geri bildirimi
+
+Eski film ağırlığına ve dizi önerisi isteğine yanıt olarak 34 kaynaklı güncel film/dizi eklenerek toplam 1.034 başlığa ulaşıldı. Film/dizi, platform ve dönem filtreleri ile güncellik ağırlığı eklendi. Belgesel, kullanıcı puanlaması ve 10.000+ otomatik katalog henüz yapılmadı. Önceki tablo V2 kararlarını korur. V3 Netlify üzerinde yayımlandı; Prime Video gençlik dizisi araması canlıda çalıştı. Ayrıntılar: [V3 katalog notları](v3-katalog.md).
