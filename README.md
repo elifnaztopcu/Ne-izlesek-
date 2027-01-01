@@ -1,57 +1,102 @@
-Ne İzlesek? film veya dizi seçmekte kararsız kalanlar için ruh hâli ve yazılı tariften üç öneri sunar.
+# Ne İzlesek? 🎬
 
-# Ne İzlesek?
+## 1. Proje Hakkında
 
-V3 kataloğunda 1.034 film ve dizi bulunur. İzlenenleri arşive ekleyebilir ve sonraki önerilerden çıkarabilirsin.
+Ne İzlesek?, film veya dizi seçmekte kararsız kalan kullanıcılar için geliştirdiğim bir web uygulamasıdır. Kullanıcının ruh hâline, tür tercihine, ayırabileceği süreye veya yazılı tarifine göre üç farklı öneri sunar.
 
-## Canlı önizleme
+Güncel katalogda 1.034 film ve dizi bulunur. Uygulama Türkçe ve İngilizce dil desteği sunar; izlenen yapımlar arşive eklenebilir.
 
-[Ne İzlesek? uygulamasını aç](https://neizlesekfilm.netlify.app/).
+## 2. Canlı Uygulama
 
-## Önce ve sonra
+[Ne İzlesek? uygulamasını incele](https://neizlesekfilm.netlify.app/)
 
-Aşağıdaki ekran görüntüleri ilk sürüm ve V2 arasındaki tarihsel karşılaştırmadır; V3 canlı bağlantıdan incelenebilir.
+![V2 uygulama ekran görüntüsü](docs/screenshots/after-v2/ana-ekran.png)
 
-| Önce | Sonra |
-| --- | --- |
-| ![Önce ilk ekran](docs/screenshots/before/ilk-ekran.png) | ![Sonra ilk ekran](docs/screenshots/after-v2/ana-ekran.png) |
-| ![Önce öneriler](docs/screenshots/before/sonuclar.png) | ![Sonra öneriler](docs/screenshots/after-v2/film-onerileri.png) |
+Bu görsel V2 sürümüne aittir. Güncel V3 sürümü canlı bağlantıdan incelenebilir.
 
-### V2 arşivi
+## 3. Kurulum ve Çalıştırma
 
-![İzlenen filmin kapaklı arşiv görünümü](docs/screenshots/after-v2/arsiv.png)
+Uygulama HTML, CSS ve JavaScript ile geliştirilmiştir. Ek npm paketi kurulmasına gerek yoktur.
 
-`index.html` dosyasını tarayıcıda açabilir veya proje klasöründe `python -m http.server 8000` komutunu çalıştırıp `http://localhost:8000` adresinden deneyebilirsin. Uygulama üyelik istemez; seçimler tarayıcıda kalır. Posterler internet bağlantısı gerektirir.
+**Gereksinimler:** Git, Python 3 (yerel sunucu için), güncel bir tarayıcı ve Node.js (otomatik testler için; Node.js 22+ önerilir).
 
-Kodun ana akışı ve dosyaların görevleri için [`docs/nasil-calisiyor.md`](docs/nasil-calisiyor.md) dosyasına bak.
+```bash
+git clone https://github.com/elifnaztopcu/Ne-izlesek-.git
+cd Ne-izlesek-
+python -m http.server 8000
+```
 
-T1 okuma notları [`docs/okuma-notlari.md`](docs/okuma-notlari.md), üç metin örneği [`docs/slop-ornekleri.md`](docs/slop-ornekleri.md) içinde.
+Tarayıcıda http://localhost:8000 adresini açın. Python komutu sisteminizde `python3` ise onu kullanın.
 
-Kullanıcı yorumları ve v2 kararları: [`docs/feedback.md`](docs/feedback.md). Benzer uygulama karşılaştırması: [`docs/karsilastirma.md`](docs/karsilastirma.md). Metin ve etkileşim denetimi: [`docs/slop-denetimi.md`](docs/slop-denetimi.md).
+## 4. Klasör Yapısı
 
-## İlk sürüm
+Week 4 kapsamında hedeflenen klasör düzeni:
 
-- 1.000 filmlik havuzdan ruh hâli, tür, süre ve kaçınılacak içerik tercihleriyle eşleştirme
-- Her seçimde alt alta üç öneri ve yeni bir üçlü liste oluşturma
-- Yazılı film tarifinden doğrudan öneri bulma; elle seçilen kutulardan bağımsız çalışma
-- IMDb kataloğundaki tüm türler ve yeni ruh hâli seçenekleri
-- Telefon ve masaüstüne uyumlu, renkli film kartları
-- Anonim geri bildirim formu için Web3Forms bağlantısı
-- Sağ üstte Türkçe ve İngilizce seçimi ve açılır geri bildirim kutusu
-- Ayrı arşiv sayfası, izledim işareti ve izlenenleri önerilerden çıkarma seçeneği
+```text
+Ne-izlesek-/
+├── src/
+├── public/
+├── data/
+├── scripts/
+├── tests/
+├── docs/
+├── index.html
+├── archive.html
+├── paylas-v2.html
+├── netlify.toml
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
-Film verisi Hugging Face'te paylaşılan IMDb Top 1000 CSV'sinden hazırlanmıştır. Veri kümesi CC0 olarak listelenmiştir; film posterleri Amazon/IMDb görsel bağlantılarıdır ve kaynağın hakları geçerlidir. IMDb araması ayrı bağlantıdan açılır. Bir kapak yüklenemezse renkli yedek görünür. Film konu özetleri öneri gösterilirken MyMemory'nin ücretsiz API'siyle çevrilir; istek yalnızca herkese açık film konu metnini gönderir, seçilen tercihleri göndermez. Ücretsiz, anahtarsız kullanım günlük 5.000 karakterle sınırlıdır; sınır aşılır ya da servis kullanılamazsa uygulama ücretli servise geçmez; orijinal İngilizce özeti açıklayıcı bir notla gösterir. Çeviriler tarayıcıda saklanır. IMDb Top 1000 listesindeki tür/yıl/süreye göre ruh hâli eşleşmeleri uygulamanın kendi basit sınıflandırmasıdır; içerik uyarıları da sınırlıdır.
+| Klasör | Açıklama |
+|---|---|
+| src | Uygulamanın JavaScript ve CSS dosyaları |
+| public | Görseller ve ikonlar |
+| data | Film ve dizi verileri |
+| scripts | Veri düzenleme ve kontrol betikleri |
+| tests | Otomatik test dosyaları |
+| docs | Dokümantasyon ve ekran görüntüleri |
 
-Kaynak: [IMDb Top 1000 film veri kümesi](https://huggingface.co/datasets/drossi/EDA_on_IMDB_Movies_Dataset).
+HTML dosyaları, yayınlama yapısıyla uyumlu olması için ana dizinde kalır. Klasör taşıma işlemi tamamlanana kadar bazı dosyalar kök dizinde ve testler scripts/ altında bulunur.
 
-## Lisans
+## 5. Testler
 
-Uygulama kodu [MIT Lisansı](LICENSE) ile paylaşılır. Film verisi ve posterler kendi kaynaklarının lisans ve kullanım koşullarına tabidir.
+Klasör düzeni tamamlandıktan sonra:
 
-## Anonim geri bildirimi yayımlama
+```bash
+node tests/test-v3-catalog.cjs
+node tests/test-week3-improvements.cjs
+```
 
-Web3Forms erişim anahtarı formda ayarlı. Geri bildirim formunun çalışması için güncel `site-dist` içeriğini Netlify'da yayımla. Erişim anahtarı tarayıcıda görünür; Web3Forms bunu istemci tarafında kullanılmak üzere tasarlamıştır. Uygulamanın başka gizli API anahtarı yoktur.
+Mevcut eski dosya düzeninde ise aynı testler `node scripts/test-v3-catalog.cjs` ve `node scripts/test-week3-improvements.cjs` komutlarıyla çalıştırılır.
 
-## V3 — güncel film ve dizi kataloğu
+Testler katalog bütünlüğü, öneri çeşitliliği, dil desteği ve çeviri hatalarında uygulamanın davranışını kontrol eder.
 
-1.000 özgün IMDb başlığı korunmuş ve 34 kaynaklı güncel yapım eklenmiştir (toplam 1.034). Film/dizi, yayıncı, yayın yılı ve güncellik tercihleri kullanılabilir. Türkiye'de izleme hakkı/abonelik durumu platforma ve tarihe göre değişir. [V3 kaynakları, testleri ve sınırlamaları](docs/v3-katalog.md).
+## 6. Lisans ve Kaynaklar
+
+Projenin kaynak kodu [MIT lisansı](LICENSE) altında paylaşılır.
+
+- [IMDb Top 1000 veri seti (Hugging Face)](https://huggingface.co/datasets/drossi/EDA_on_IMDB_Movies_Dataset): film verileri.
+- IMDb ve Amazon: film afişi bağlantıları.
+- MyMemory API: film özetlerinin çevirisi.
+- Web3Forms: anonim kullanıcı geri bildirimi.
+- Netlify: uygulamanın yayımlanması.
+
+Film verileri ve afişler kendi kaynaklarının lisans ve kullanım koşullarına tabidir. [V3 kaynakları ve testleri](docs/v3-katalog.md).
+
+## 7. Bilinen Sorunlar ve Sınırlamalar
+
+- Öneriler mevcut katalogdaki yapımlarla sınırlıdır.
+- MyMemory ücretsiz çeviri servisinin günlük kullanım sınırı vardır; çeviri başarısız olursa orijinal özet gösterilir.
+- Bazı film afişleri internet bağlantısına ve harici kaynaklara bağlıdır.
+- Yayın platformlarının erişilebilirliği ülkeye ve tarihe göre değişebilir.
+
+## Ek Dokümantasyon
+
+- [Uygulama nasıl çalışıyor?](docs/nasil-calisiyor.md)
+- [Kullanıcı geri bildirimleri](docs/feedback.md)
+- [Benzer uygulama karşılaştırması](docs/karsilastirma.md)
+- [Metin ve etkileşim denetimi](docs/slop-denetimi.md)
+- [Okuma notları](docs/okuma-notlari.md)
+- [Metin örnekleri](docs/slop-ornekleri.md)
